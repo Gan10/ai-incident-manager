@@ -93,3 +93,8 @@ class TicketAnalysis(BaseModel):
     recommended_owner: str | None
     teams_to_consult: list[str]
     reassignment_required: bool | None
+
+class ApplicationLookup(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    application_name: str = Field(min_length=1)

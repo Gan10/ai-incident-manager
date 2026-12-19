@@ -47,6 +47,7 @@ Pydantic Validation
 Structured Ticket Analysis
 ```
 
+
 ## Technology Stack
 
 | Technology | Purpose |
@@ -60,6 +61,17 @@ Structured Ticket Analysis
 | Ruff | Code quality and formatting |
 | uv | Dependency and environment management |
 | Jupyter | Experimentation and prototyping |
+
+### Agentic Investigation
+
+The incident agent retrieves application ownership, deployment history,
+and dependencies through read-only tools before producing a structured analysis.
+
+The investigation and synthesis phases are separated to handle model-specific
+tool-calling limitations.
+
+Tool arguments are validated with Pydantic, and the agent uses bounded
+execution loops.
 
 ## Project Structure
 
