@@ -32,6 +32,9 @@ and intelligent workflow automation, while maintaining human oversight.
 - Local semantic search of historical incidents.
 - Comparative evaluation of lexical, semantic, and hybrid retrieval methods.
 - Automated unit and regression testing.
+- Metadata-filtered historical incident retrieval.
+- RAG-augmented incident investigation with historical references.
+- Comparative evaluation of agent workflows with and without RAG.
 
 ## Architecture
 
@@ -321,6 +324,26 @@ rate limit.
 
 These results demonstrate functional integration on a single synthetic
 incident and do not establish overall model reliability.
+
+### RAG-Augmented Investigation
+
+A synthetic incident was evaluated with and without historical
+incident retrieval using gpt-5.4-mini-2026-03-17.
+
+| Metric | Without RAG | With RAG |
+|---|---:|---:|
+| Total tokens | 5,042 | 4,399 |
+| Execution time | 13.57 s | 9.57 s |
+| LLM calls | 5 | 3 |
+| Executed tools | 3 | 3 |
+| Retrieved historical incidents | 0 | 3 |
+
+The RAG-enabled agent provided historical references and requested
+all three investigation tools in a single LLM response.
+
+The experiment covers one synthetic incident and one execution
+per configuration. The observed performance differences may be
+influenced by model variability and tool-calling behavior.
 
 ## Data Privacy
 

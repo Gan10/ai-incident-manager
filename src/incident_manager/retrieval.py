@@ -15,16 +15,25 @@ class IncidentRetriever:
         texts = [f"{i['summary']}. {i['description']}" for i in incidents]
         self.embeddings = model.encode(texts, normalize_embeddings=True)
 
-    def search(self, query: str, top_k: int = 3) -> list[dict]:
+    def search(self, query: str, top_k: int = 3, application: str | None = None, environment: str | None = None) -> list[dict]:
         if not query.strip():
             raise ValueError("Search query cannot be empty")
 
         if top_k < 1:
             raise ValueError("top_k must be positive")
 
+        candidate_indices = [
+            idx for idx, incident in enumerate(self.incidents)
+            if (application is None or incident.get("application") == application)
+            and (environment is None or incident.get("environment") == environment)
+        ]
+
+        if not candidate_indices:
+            return []
+
         query_embedding = self.model.encode(query, normalize_embeddings=True)
-        scores = self.embeddings @ query_embedding
+        scores = self.embeddings[candidate_indices] @ query_embedding
 
-        indices = np.argsort(-scores, kind="stable")[:top_k]
+        ranking = np.argsort(-scores, kind="stable")[:top_k]
 
-        return [{**self.incidents[idx], "score": float(scores[idx])} for idx in indices]
+        return [{**self.incidents[candidate_indices[idx]], "score": float(scores[idx])} for idx in ranking]

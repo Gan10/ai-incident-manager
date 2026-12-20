@@ -56,3 +56,21 @@ def test_invalid_search_parameters(query, top_k):
         retriever.search(query, top_k)
 
     model.encode.assert_called_once()
+
+def test_search_respects_metadata_filters():
+    incidents = [
+        {**INCIDENTS[0], "application": "Demo API", "environment": "Pre-production"},
+        {**INCIDENTS[1], "application": "Demo API", "environment": "Production"},
+        {**INCIDENTS[2], "application": "Payment API", "environment": "Pre-production"}
+    ]
+
+    model = Mock()
+    model.encode.side_effect = [np.array([[0.6, 0.8], [1.0, 0.0], [1.0, 0.0]]),np.array([1.0, 0.0])]
+
+    retriever = IncidentRetriever(incidents, model)
+
+    results = retriever.search("Application unavailable", application="Demo API", environment="Pre-production")
+
+    assert [r["ticket_id"] for r in results] == ["HIST-001"]
+    assert retriever.search("Application unavailable", application="Unknown API") == []
+    assert model.encode.call_count == 2

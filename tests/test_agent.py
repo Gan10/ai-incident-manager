@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+from unittest.mock import Mock
 
 import pytest
 from openai.types.chat import ChatCompletion
@@ -124,3 +125,15 @@ def test_invalid_tool_arguments_do_not_satisfy_requirement(agent_class):
     assert [c.get("tool_choice") for c in client.calls] == ["required", "required"]
     assert "error" in json.loads(client.calls[1]["messages"][-1]["content"])
     assert len(client.calls) == 2
+
+def test_history_is_available_during_investigation_and_synthesis():
+    retriever = Mock()
+    retriever.search.return_value = [{"ticket_id": "HIST-007", "resolution": "Corrected readiness probe configuration"}]
+
+    client = FakeClient([reply(tool_calls=TOOL_CALL), reply("done"), reply(ANALYSIS)])
+
+    run(client, IncidentGraphAgent, retriever=retriever)
+
+    assert "HIST-007" in client.calls[0]["messages"][-1]["content"]
+    assert "HIST-007" in client.calls[-1]["messages"][-1]["content"]
+    retriever.search.assert_called_once()
