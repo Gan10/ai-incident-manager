@@ -1,0 +1,66 @@
+[
+    {
+        "ticket_id": "HIST-001",
+        "application": "Demo API",
+        "environment": "Pre-production",
+        "summary": "HTTP 503 following release",
+        "description": "Users received service unavailable errors immediately after a new software release.",
+        "resolution": "Corrected the application startup configuration and redeployed the service."
+    },
+    {
+        "ticket_id": "HIST-002",
+        "application": "Demo API",
+        "environment": "Production",
+        "summary": "Insufficient user permissions",
+        "description": "A user could access the application but could not open the reporting module.",
+        "resolution": "Assigned the required reporting role."
+    },
+    {
+        "ticket_id": "HIST-003",
+        "application": "Payment API",
+        "environment": "Production",
+        "summary": "Payment service unavailable",
+        "description": "Payment requests returned HTTP 503 because the authentication service was unreachable.",
+        "resolution": "Restored connectivity to the authentication service."
+    },
+    {
+        "ticket_id": "HIST-004",
+        "application": "Demo API",
+        "environment": "Pre-production",
+        "summary": "Database connection failure",
+        "description": "Application startup failed after a deployment due to incorrect database credentials.",
+        "resolution": "Corrected the database connection configuration."
+    },
+    {
+        "ticket_id": "HIST-005",
+        "application": "Demo API",
+        "environment": "Production",
+        "summary": "Slow report generation",
+        "description": "Report generation exceeded the expected response time during peak usage.",
+        "resolution": "Optimized the database queries used by the reporting module."
+    },
+    {
+        "ticket_id": "HIST-006",
+        "application": "Payment API",
+        "environment": "Production",
+        "summary": "Incorrect transaction amount",
+        "description": "Some transactions displayed incorrect rounded amounts.",
+        "resolution": "Corrected the decimal rounding logic."
+    },
+    {
+        "ticket_id": "HIST-007",
+        "application": "Demo API",
+        "environment": "Pre-production",
+        "summary": "Application unavailable after deployment",
+        "description": "The load balancer returned HTTP 503 because newly deployed instances failed their readiness checks.",
+        "resolution": "Corrected the readiness probe configuration."
+    },
+    {
+        "ticket_id": "HIST-008",
+        "application": "Demo API",
+        "environment": "Production",
+        "summary": "Login failure",
+        "description": "Several users could not authenticate after their passwords expired.",
+        "resolution": "Reset the affected passwords and verified authentication."
+    }
+]

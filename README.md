@@ -23,12 +23,14 @@ and intelligent workflow automation, while maintaining human oversight.
 - LLM-powered incident classification and analysis.
 - Identification of observed facts, potential causes, and missing information.
 - Provisional priority and typology recommendations.
-- Detection of ticket inconsistencies through deterministic business rules.
+- Deterministic business rules for detecting classification inconsistencies.
 - Read-only tools for application ownership, deployment history, and dependencies.
 - Agentic investigation with LangGraph orchestration.
 - Validated tool arguments and structured outputs.
 - OpenAI and OpenRouter integration.
 - Bounded investigation loops and execution logging.
+- Local semantic search of historical incidents.
+- Comparative evaluation of lexical, semantic, and hybrid retrieval methods.
 - Automated unit and regression testing.
 
 ## Architecture
@@ -42,7 +44,7 @@ The project provides three implementations of IT incident analysis.
 | V3 | LangGraph | Shared state, conditional routing, and graph-based orchestration |
 
 The implementations reuse domain models, prompt templates, and business logic
-where applicable, providing a foundation for future comparative evaluations.
+where applicable, providing a foundation for comparative evaluations.
 
 ### LangGraph Workflow
 
@@ -76,6 +78,36 @@ A maximum number of investigation turns limits uncontrolled API consumption.
 All tools are read-only and currently use synthetic application data.
 Tool arguments are validated with Pydantic before execution.
 
+### Historical Incident Retrieval
+
+The retrieval module searches previously resolved incidents using locally
+generated embeddings.
+
+```mermaid
+flowchart TD
+    A[Historical Incidents] --> B[Embedding Model]
+    B --> C[In-memory Document Vectors]
+    D[Incoming Query] --> E[Query Embedding]
+    C --> F[Cosine Similarity]
+    E --> F
+    F --> G[Top-K Historical Incidents]
+    G --> H[Previous Resolutions]
+```
+
+The retrieval implementation uses:
+
+- Sentence Transformers with `all-MiniLM-L6-v2`.
+- 384-dimensional normalized embeddings.
+- NumPy-based vector similarity and ranking.
+- In-memory document vectors computed during initialization.
+- Top-K retrieval with similarity scores and historical resolutions.
+
+Embeddings are generated from incident summaries and descriptions.
+Previous resolutions are returned as contextual information after retrieval.
+
+The retrieval module currently operates independently of the incident
+investigation agent.
+
 ## Technology Stack
 
 | Technology | Purpose |
@@ -85,6 +117,10 @@ Tool arguments are validated with Pydantic before execution.
 | OpenRouter | Multi-provider LLM access |
 | LangGraph | Agentic workflow orchestration |
 | Pydantic | Data validation and structured outputs |
+| Hugging Face | Pretrained model distribution |
+| Sentence Transformers | Local text embeddings |
+| NumPy | Vector similarity and ranking |
+| Rank-BM25 | Experimental lexical retrieval baseline |
 | Pytest | Automated testing |
 | unittest.mock | Dependency simulation |
 | Ruff | Static code analysis and linting |
@@ -96,11 +132,13 @@ Tool arguments are validated with Pydantic before execution.
 ```text
 ai-incident-manager/
 ├── data/
+│   └── historical_incidents.json
 ├── notebooks/
 │   ├── 01_incident_classification.ipynb
 │   ├── 02_structured_outputs.ipynb
 │   ├── 03_tool_calling.ipynb
-│   └── 04_langgraph_orchestration.ipynb
+│   ├── 04_langgraph_orchestration.ipynb
+│   └── 05_semantic_search.ipynb
 ├── src/
 │   └── incident_manager/
 │       ├── __init__.py
@@ -112,13 +150,15 @@ ai-incident-manager/
 │       ├── classifier.py
 │       ├── tools.py
 │       ├── agent.py
-│       └── graph.py
+│       ├── graph.py
+│       └── retrieval.py
 ├── tests/
 │   ├── conftest.py
 │   ├── test_rules.py
 │   ├── test_classifier.py
 │   ├── test_llm_client.py
-│   └── test_agent.py
+│   ├── test_agent.py
+│   └── test_retrieval.py
 ├── .env.example
 ├── .gitignore
 ├── .gitattributes
@@ -133,7 +173,10 @@ ai-incident-manager/
 
 - Python 3.12 or later.
 - uv.
+- An internet connection for dependency installation and the initial model download.
 - An OpenAI or OpenRouter API key for live LLM experiments.
+
+API credentials are not required for local semantic search or automated testing.
 
 ### Installation
 
@@ -185,9 +228,13 @@ Open the notebooks using the project's Python environment.
 | `02_structured_outputs.ipynb` | Structured data models and output validation |
 | `03_tool_calling.ipynb` | Asynchronous programming and manual agent investigation |
 | `04_langgraph_orchestration.ipynb` | Graph-based incident investigation |
+| `05_semantic_search.ipynb` | Local embeddings, historical incident retrieval, and retrieval evaluation |
 
 The notebooks contain examples using synthetic tickets. Running live LLM
 cells may incur API charges depending on the selected provider and model.
+
+The semantic search notebook uses a locally executed embedding model and
+does not require a paid inference API.
 
 ## Testing
 
@@ -203,13 +250,19 @@ Check code quality:
 uv run ruff check src tests
 ```
 
-The test suite covers deterministic business rules, structured LLM responses,
-dependency isolation, and agent execution safeguards.
+The test suite covers:
+
+- Deterministic business rules.
+- Structured LLM responses and validation.
+- Dependency isolation.
+- Agent execution safeguards.
+- Retrieval ranking.
+- Embedding reuse and invalid retrieval inputs.
 
 The manual and LangGraph agents share parameterized regression scenarios to
 verify consistent behavior across implementations.
 
-Automated tests do not require live LLM API calls.
+Automated tests do not require live LLM calls or pretrained model inference.
 
 ## Experimental Results
 
@@ -217,9 +270,33 @@ Automated tests do not require live LLM API calls.
 
 | Metric | Result |
 |---|---|
-| Automated tests | 23 passed |
-| Agent regression scenarios | 6 passed |
+| Automated tests | 27 passed |
+| Agent regression test cases | 6 passed |
+| Retrieval test cases | 4 passed |
 | Live API calls during tests | 0 |
+
+### Historical Incident Retrieval
+
+Four retrieval methods were evaluated on eight synthetic historical
+incidents and five manually annotated queries.
+
+| Retrieval Method | Mean Recall@3 |
+|---|---:|
+| Jaccard | 70% |
+| BM25 | 70% |
+| Semantic (all-MiniLM-L6-v2) | **90%** |
+| Hybrid (Reciprocal Rank Fusion) | 70% |
+
+Semantic retrieval performed better on the application performance
+scenario, where the lexical methods failed to retrieve the relevant incident
+within the top three results.
+
+Hybrid retrieval did not improve the observed results. Semantic retrieval
+was therefore retained for the current implementation because it achieved
+higher recall with a simpler architecture.
+
+These results are preliminary. A larger, independently annotated dataset
+is required before drawing general conclusions about retrieval performance.
 
 ### LangGraph End-to-End Investigation
 
@@ -247,13 +324,20 @@ incident and do not establish overall model reliability.
 
 ## Data Privacy
 
-This project uses synthetic IT support tickets and application data.
+This project uses synthetic IT support tickets, historical incidents,
+and application data.
 
 No confidential enterprise data, customer information, or internal
 production credentials are included.
 
+Historical incident embeddings are generated locally. Live LLM experiments
+send synthetic ticket information to the configured external provider.
+
 The current tools are read-only. The agent provides recommendations and
 does not autonomously modify tickets or execute corrective actions.
+
+Historical resolutions must be treated as investigation context rather
+than confirmed root causes for new incidents.
 
 ## License
 
