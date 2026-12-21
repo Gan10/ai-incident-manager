@@ -7,7 +7,7 @@ from openai import AsyncOpenAI
 
 from .prompts import SYSTEM_PROMPT, build_user_prompt, investigation_prompt
 from .schemas import Ticket, TicketAnalysis
-from .tools import TOOL_SCHEMAS, execute_tool
+from .tools import TOOL_SCHEMAS, execute_tool, is_valid_call
 
 logger = logging.getLogger(__name__)
 
@@ -60,10 +60,10 @@ class IncidentAgent:
 
             for call in message.tool_calls:
                 logger.info("Executing tool: %s", call.function.name)
-                result = execute_tool(call.function.name, call.function.arguments)
+                result = execute_tool(call.function.name, call.function.arguments, expected_application=ticket.application)
 
                 evidence.append({"tool": call.function.name, "arguments": call.function.arguments, "result": result})
-                tools_used = tools_used or "error" not in result
+                tools_used = tools_used or is_valid_call(result)
 
                 messages.append({
                     "role": "tool",

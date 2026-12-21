@@ -1,7 +1,8 @@
 # AI Incident Manager
 
-An AI-powered investigation copilot designed to assist IT support analysts
-in understanding and investigating IT incidents.
+An AI-powered investigation copilot that helps IT support analysts understand
+incidents, retrieve relevant historical context, and review proposed ticket
+updates before applying them.
 
 ## Business Problem
 
@@ -35,16 +36,21 @@ and intelligent workflow automation, while maintaining human oversight.
 - Metadata-filtered historical incident retrieval.
 - RAG-augmented incident investigation with historical references.
 - Comparative evaluation of agent workflows with and without RAG.
+- Structured ticket change proposals with deterministic ownership checks.
+- Human approval or rejection using LangGraph interrupts and checkpoints.
+- Validated repository updates with stale-proposal detection.
 
 ## Architecture
 
-The project provides three implementations of IT incident analysis.
+The project provides three implementations of IT incident analysis and a
+separate approval workflow for controlled ticket updates.
 
 | Version | Implementation | Capabilities |
 |---|---|---|
 | V1 | Structured classification | Direct LLM analysis with Pydantic validation |
 | V2 | Manual agent loop | Tool calling, evidence collection, and bounded iterations |
 | V3 | LangGraph | Shared state, conditional routing, and graph-based orchestration |
+| Approval workflow | LangGraph with checkpointing | Reviewable proposals, human approval, and controlled repository writes |
 
 The implementations reuse domain models, prompt templates, and business logic
 where applicable, providing a foundation for comparative evaluations.
@@ -53,7 +59,10 @@ where applicable, providing a foundation for comparative evaluations.
 
 ```mermaid
 flowchart TD
-    START([Start]) --> A[Investigate]
+    START([Start]) --> R{Retriever configured?}
+    R -->|Yes| H[Retrieve history]
+    R -->|No| A[Investigate]
+    H --> A
     A --> B{Routing}
     B -->|Tool calls requested| C[Execute tools]
     C --> A
@@ -69,6 +78,16 @@ Investigation and synthesis are separated to handle model-specific limitations
 observed when combining tool calling and structured output constraints.
 
 A maximum number of investigation turns limits uncontrolled API consumption.
+
+An application missing from the catalog is a valid tool result: the analysis
+continues with that information. Unknown tools, invalid arguments, and lookups
+targeting another application than the ticket's are rejected and leave the
+mandatory tool usage unsatisfied.
+
+`analyze()` returns the `TicketAnalysis` alone. `run()` returns an
+`InvestigationResult`, which adds the collected evidence, the retrieved
+historical incidents, and the priority and typology mismatches detected by
+deterministic rules.
 
 ### Investigation Tools
 
@@ -108,8 +127,49 @@ The retrieval implementation uses:
 Embeddings are generated from incident summaries and descriptions.
 Previous resolutions are returned as contextual information after retrieval.
 
-The retrieval module currently operates independently of the incident
-investigation agent.
+The LangGraph agent accepts an optional retriever. When one is provided,
+historical incidents matching the ticket's application and, when specified,
+environment are added to the investigation and synthesis prompts.
+
+### Human-in-the-loop Approval Workflow
+
+The investigation agent remains read-only. A separate approval workflow
+consumes the original ticket and its validated analysis, constructs a
+proposal, and pauses for human review when changes are required.
+
+```mermaid
+flowchart TD
+    A[Original ticket and TicketAnalysis] --> B[Build proposal]
+    B --> C{Changes required?}
+    C -->|No| N([No changes])
+    C -->|Yes| D[Human approval - interrupt]
+    D -->|Reject| R([Rejected])
+    D -->|Approve| E{Original snapshot still matches?}
+    E -->|No| F([Conflict])
+    E -->|Yes| G[Validate proposed updates]
+    G --> H[Save to ticket repository]
+    H --> I([Applied])
+```
+
+- `proposals.py` constructs explicit changes containing the field, old value,
+  new value, and justification. Only priority, incident typology, and assignee
+  are eligible. Reassignment recommendations must agree with the application
+  ownership catalog.
+- `approval.py` uses LangGraph checkpoints and interrupts to pause and resume
+  the workflow. The stored proposal is reviewed as a whole; the resume value
+  is a boolean decision, not a replacement proposal.
+- `repository.py` provides in-memory ticket storage. The apply node requires
+  approval, checks the original snapshot, and validates the updated ticket
+  before saving it.
+
+Checkpoint deserialization is restricted to explicitly allowed domain types.
+An outdated proposal is refused if the stored ticket has changed during
+review. This snapshot check is not an atomic concurrency guarantee.
+
+The prototype uses in-memory checkpoints and a synthetic local repository.
+Approval is all-or-nothing, reviewer identity is not authenticated, and
+decisions are not durably audited. No live Jira or Calitrack integration is
+implemented.
 
 ## Technology Stack
 
@@ -118,7 +178,7 @@ investigation agent.
 | Python | Core application development |
 | OpenAI SDK | Synchronous and asynchronous LLM communication |
 | OpenRouter | Multi-provider LLM access |
-| LangGraph | Agentic workflow orchestration |
+| LangGraph | Agentic workflow orchestration, checkpointing, and human approval |
 | Pydantic | Data validation and structured outputs |
 | Hugging Face | Pretrained model distribution |
 | Sentence Transformers | Local text embeddings |
@@ -141,7 +201,9 @@ ai-incident-manager/
 │   ├── 02_structured_outputs.ipynb
 │   ├── 03_tool_calling.ipynb
 │   ├── 04_langgraph_orchestration.ipynb
-│   └── 05_semantic_search.ipynb
+│   ├── 05_semantic_search.ipynb
+│   ├── 06_rag_investigation.ipynb
+│   └── 07_human_in_the_loop.ipynb
 ├── src/
 │   └── incident_manager/
 │       ├── __init__.py
@@ -154,14 +216,18 @@ ai-incident-manager/
 │       ├── tools.py
 │       ├── agent.py
 │       ├── graph.py
-│       └── retrieval.py
+│       ├── retrieval.py
+│       ├── proposals.py
+│       ├── repository.py
+│       └── approval.py
 ├── tests/
 │   ├── conftest.py
 │   ├── test_rules.py
 │   ├── test_classifier.py
 │   ├── test_llm_client.py
 │   ├── test_agent.py
-│   └── test_retrieval.py
+│   ├── test_retrieval.py
+│   └── test_approval.py
 ├── .env.example
 ├── .gitignore
 ├── .gitattributes
@@ -232,12 +298,15 @@ Open the notebooks using the project's Python environment.
 | `03_tool_calling.ipynb` | Asynchronous programming and manual agent investigation |
 | `04_langgraph_orchestration.ipynb` | Graph-based incident investigation |
 | `05_semantic_search.ipynb` | Local embeddings, historical incident retrieval, and retrieval evaluation |
+| `06_rag_investigation.ipynb` | Metadata filtering and investigation with and without RAG |
+| `07_human_in_the_loop.ipynb` | Live incident investigation followed by approval, rejection, and conflict scenarios |
 
 The notebooks contain examples using synthetic tickets. Running live LLM
 cells may incur API charges depending on the selected provider and model.
 
 The semantic search notebook uses a locally executed embedding model and
-does not require a paid inference API.
+does not require a paid inference API. The approval scenarios reuse the
+already generated analysis and do not require additional LLM calls.
 
 ## Testing
 
@@ -261,6 +330,7 @@ The test suite covers:
 - Agent execution safeguards.
 - Retrieval ranking.
 - Embedding reuse and invalid retrieval inputs.
+- Human approval, rejection, stale-proposal detection, and the no-change path.
 
 The manual and LangGraph agents share parameterized regression scenarios to
 verify consistent behavior across implementations.
@@ -271,11 +341,13 @@ Automated tests do not require live LLM calls or pretrained model inference.
 
 ### Automated Validation
 
+Latest reported local run: 36 tests passed and Ruff reported no lint errors.
+
 | Metric | Result |
 |---|---|
-| Automated tests | 27 passed |
-| Agent regression test cases | 6 passed |
-| Retrieval test cases | 4 passed |
+| Automated tests | 36 passed |
+| Agent regression test cases | 14 passed |
+| Retrieval test cases | 5 passed |
 | Live API calls during tests | 0 |
 
 ### Historical Incident Retrieval
@@ -319,8 +391,9 @@ The agent retrieved application ownership and deployment information,
 identified the relevant technical team, and generated investigation
 recommendations grounded in the collected evidence.
 
-Live LangGraph testing with OpenRouter was blocked by the free-tier daily
-rate limit.
+An earlier live LangGraph experiment with OpenRouter was blocked by the
+free-tier daily rate limit. Later experiments used available providers and
+models as recorded in the notebooks.
 
 These results demonstrate functional integration on a single synthetic
 incident and do not establish overall model reliability.
@@ -345,6 +418,33 @@ The experiment covers one synthetic incident and one execution
 per configuration. The observed performance differences may be
 influenced by model variability and tool-calling behavior.
 
+### Human-in-the-loop Ticket Management
+
+A live investigation of a synthetic HTTP 503 incident produced three
+proposed changes, which were then reviewed through the approval workflow.
+
+| Field | Original value | Proposed value |
+|---|---|---|
+| Priority | Medium | High |
+| Typology | Low performance | Application unavailable |
+| Assignee | Payment Support | Application Support |
+
+The priority recommendation was provisional; application criticality alone
+does not establish incident severity. The ownership recommendation agreed
+with the application catalog.
+
+The notebook reuses the same investigation result for the following scenarios:
+
+| Scenario | Observed outcome |
+|---|---|
+| Awaiting approval | Pending; original ticket unchanged |
+| Approval | Applied; all three proposed changes saved |
+| Rejection | Rejected; ticket unchanged |
+| External modification while awaiting approval | Conflict; external change preserved |
+
+These results demonstrate the approval mechanism on one synthetic incident.
+They do not establish classification accuracy or production reliability.
+
 ## Data Privacy
 
 This project uses synthetic IT support tickets, historical incidents,
@@ -356,8 +456,10 @@ production credentials are included.
 Historical incident embeddings are generated locally. Live LLM experiments
 send synthetic ticket information to the configured external provider.
 
-The current tools are read-only. The agent provides recommendations and
-does not autonomously modify tickets or execute corrective actions.
+The investigation tools are read-only. The investigation agent provides
+recommendations, and the separate approval workflow can update synthetic
+tickets in memory only after human approval. No real tickets are modified
+and no corrective infrastructure actions are executed.
 
 Historical resolutions must be treated as investigation context rather
 than confirmed root causes for new incidents.

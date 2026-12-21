@@ -15,8 +15,9 @@ from .prompts import (
     investigation_prompt,
 )
 from .retrieval import IncidentRetriever
-from .schemas import Ticket, TicketAnalysis
-from .tools import TOOL_SCHEMAS, execute_tool
+from .rules import has_priority_mismatch, has_typology_mismatch
+from .schemas import InvestigationResult, Ticket, TicketAnalysis
+from .tools import TOOL_SCHEMAS, execute_tool, is_valid_call
 
 logger = logging.getLogger(__name__)
 
@@ -91,7 +92,7 @@ class IncidentGraphAgent:
 
             logger.info("Executing tool: %s", name)
 
-            result = execute_tool(name, arguments)
+            result = execute_tool(name, arguments, expected_application=state["ticket"].application)
 
             evidence.append({"tool": name, "arguments": arguments, "result": result})
 
@@ -101,7 +102,7 @@ class IncidentGraphAgent:
                 "content": json.dumps(result)
             })
 
-            tools_used = tools_used or "error" not in result
+            tools_used = tools_used or is_valid_call(result)
 
         return {
             "messages": state["messages"] + messages,
@@ -170,6 +171,11 @@ class IncidentGraphAgent:
         return builder.compile()
 
     async def analyze(self, ticket: Ticket) -> TicketAnalysis:
+        """Return only the analysis. Use run() to also get its supporting context."""
+        return (await self.run(ticket)).analysis
+
+    async def run(self, ticket: Ticket) -> InvestigationResult:
+        """Investigate a ticket and return the analysis with its evidence."""
         initial_state: AgentState = {
             "ticket": ticket,
             "messages": [
@@ -186,7 +192,15 @@ class IncidentGraphAgent:
 
         result = await self.graph.ainvoke(initial_state)
 
-        return result["analysis"]
+        analysis = result["analysis"]
+
+        return InvestigationResult(
+            analysis=analysis,
+            evidence=result["evidence"],
+            historical_incidents=result["historical_incidents"],
+            priority_mismatch=has_priority_mismatch(ticket, analysis),
+            typology_mismatch=has_typology_mismatch(ticket, analysis)
+        )
 
     def retrieve_history(self, state: AgentState) -> dict:
         ticket = state["ticket"]

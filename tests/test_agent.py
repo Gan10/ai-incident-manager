@@ -9,7 +9,8 @@ from openai.types.chat import ChatCompletion
 
 from incident_manager.agent import IncidentAgent
 from incident_manager.graph import IncidentGraphAgent
-from incident_manager.schemas import Ticket
+from incident_manager.schemas import Priority, Ticket
+from incident_manager.tools import APPLICATION_MISMATCH
 
 ANALYSIS = json.dumps({
     "summary": "Application unavailable after deployment",
@@ -67,12 +68,12 @@ class FakeClient:
         return self.replies.pop(0)
 
 
-def run(client, agent_class, **kwargs):
+def run(client, agent_class, application="Demo API", **kwargs):
     ticket = Ticket(
         ticket_id="INC-001",
         project="Demo",
         ticket_type="Incident",
-        application="Demo API",
+        application=application,
         summary="HTTP 503",
         description="Application unavailable after deployment."
     )
@@ -125,6 +126,85 @@ def test_invalid_tool_arguments_do_not_satisfy_requirement(agent_class):
     assert [c.get("tool_choice") for c in client.calls] == ["required", "required"]
     assert "error" in json.loads(client.calls[1]["messages"][-1]["content"])
     assert len(client.calls) == 2
+
+
+def test_unknown_application_is_a_valid_tool_result(agent_class):
+    unknown_app_call = [{
+        "id": "c3",
+        "type": "function",
+        "function": {
+            "name": "get_application_info",
+            "arguments": '{"application_name": "Billing API"}'
+        }
+    }]
+
+    client = FakeClient([reply(tool_calls=unknown_app_call), reply("done"), reply(ANALYSIS)])
+
+    analysis = run(client, agent_class, application="Billing API")
+    assert analysis.summary == "Application unavailable after deployment"
+
+    assert [c.get("tool_choice") for c in client.calls] == ["required", "auto", None]
+    assert "Application not found" in client.calls[-1]["messages"][-1]["content"]
+
+
+def test_wrong_application_is_rejected_then_corrected(agent_class):
+    wrong_app_call = [{
+        "id": "c5",
+        "type": "function",
+        "function": {
+            "name": "get_application_info",
+            "arguments": '{"application_name": "Payment API"}'
+        }
+    }]
+
+    client = FakeClient([
+        reply(tool_calls=wrong_app_call), reply(tool_calls=TOOL_CALL), reply("done"), reply(ANALYSIS)
+    ])
+
+    run(client, agent_class, application="Demo API")
+
+    assert [c.get("tool_choice") for c in client.calls] == ["required", "required", "auto", None]
+
+    rejection = json.loads(client.calls[1]["messages"][-1]["content"])
+    assert rejection == {"error": APPLICATION_MISMATCH}
+
+    final_prompt = client.calls[-1]["messages"][-1]["content"]
+    assert "Payment Support" not in final_prompt
+    assert "Application Support" in final_prompt
+
+
+def test_unknown_tool_does_not_satisfy_requirement(agent_class):
+    unknown_tool_call = [{
+        "id": "c4",
+        "type": "function",
+        "function": {"name": "restart_server", "arguments": "{}"}
+    }]
+
+    client = FakeClient([reply(tool_calls=unknown_tool_call)] * 2)
+
+    with pytest.raises(RuntimeError, match="Maximum agent turns"):
+        run(client, agent_class, max_turns=2)
+
+    assert [c.get("tool_choice") for c in client.calls] == ["required", "required"]
+
+
+def test_run_returns_analysis_with_supporting_context(sample_ticket, sample_analysis):
+    history = [{"ticket_id": "HIST-007", "resolution": "Corrected readiness probe configuration"}]
+    retriever = Mock()
+    retriever.search.return_value = history
+
+    analysis = sample_analysis.model_copy(update={"suggested_priority": Priority.HIGH})
+    client = FakeClient([reply(tool_calls=TOOL_CALL), reply("done"), reply(analysis.model_dump_json())])
+
+    result = asyncio.run(IncidentGraphAgent(client, "fake", retriever=retriever).run(sample_ticket))
+
+    assert result.analysis == analysis
+    assert [e["tool"] for e in result.evidence] == ["get_application_info"]
+    assert result.evidence[0]["result"]["owner"] == "Application Support"
+    assert result.historical_incidents == history
+    assert result.priority_mismatch is True
+    assert result.typology_mismatch is False
+
 
 def test_history_is_available_during_investigation_and_synthesis():
     retriever = Mock()

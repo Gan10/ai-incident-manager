@@ -69,13 +69,30 @@ TOOL_SCHEMAS = [
     for func in FUNCTIONS
 ]
 
-def execute_tool(name: str, arguments: str) -> dict:
+UNKNOWN_TOOL = "Unknown tool"
+INVALID_ARGUMENTS = "Invalid tool arguments"
+APPLICATION_MISMATCH = "Tool application does not match ticket"
+
+
+def is_valid_call(result: dict) -> bool:
+    """Tell whether the tool ran on the application under investigation.
+
+    A lookup that finds nothing is a valid call: the absence of data is evidence.
+    Unknown tools, invalid arguments and lookups on another application are not.
+    """
+    return result.get("error") not in (UNKNOWN_TOOL, INVALID_ARGUMENTS, APPLICATION_MISMATCH)
+
+
+def execute_tool(name: str, arguments: str, expected_application: str | None = None) -> dict:
     if name not in AVAILABLE_TOOLS:
-        return {"error": "Unknown tool"}
+        return {"error": UNKNOWN_TOOL}
 
     try:
         validated = ApplicationLookup.model_validate_json(arguments)
     except ValidationError:
-        return {"error": "Invalid tool arguments"}
+        return {"error": INVALID_ARGUMENTS}
+
+    if expected_application is not None and validated.application_name != expected_application:
+        return {"error": APPLICATION_MISMATCH}
 
     return AVAILABLE_TOOLS[name](**validated.model_dump())
