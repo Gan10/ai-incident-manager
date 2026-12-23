@@ -1,4 +1,5 @@
 # AI Incident Manager
+[![CI](https://github.com/Gan10/ai-incident-manager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Gan10/ai-incident-manager/actions/workflows/ci.yml)
 
 An AI-powered investigation copilot that helps IT support analysts understand incidents, retrieve relevant historical context, and review proposed ticket updates before applying them.
 
