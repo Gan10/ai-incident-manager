@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          version: "0.13.15"
+          python-version: "3.12"
+          require-checksums: true
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run --locked ruff check src tests
+
+      - name: Run tests
+        run: uv run --locked pytest -q
+
+      - name: Build Docker image
+        run: docker build -t ai-incident-manager:ci .
+
+      - name: Start container
+        run: docker run -d --name incident-manager-ci -p 127.0.0.1:8000:8000 -e OPENAI_API_KEY=smoke-test ai-incident-manager:ci
+
+      - name: Check API health
+        run: |
+          for attempt in {1..60}; do
+            if curl --fail --silent --max-time 3 http://127.0.0.1:8000/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs incident-manager-ci
+          exit 1

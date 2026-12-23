@@ -265,11 +265,16 @@ The timeout applies to individual provider requests rather than the complete mul
 | Ruff | Static code analysis and linting |
 | uv | Dependency and environment management |
 | Jupyter | Experimentation and prototyping |
+| Docker | Application containerization and reproducible deployment |
+| GitHub Actions | Continuous integration and automated validation |
 
 ## Project Structure
 
 ```text
 ai-incident-manager/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── data/
 │   └── historical_incidents.json
 ├── notebooks/
@@ -307,9 +312,12 @@ ai-incident-manager/
 │   ├── test_retrieval.py
 │   ├── test_approval.py
 │   └── test_api.py
+├── .dockerignore
 ├── .env.example
-├── .gitignore
 ├── .gitattributes
+├── .gitignore
+├── Dockerfile
+├── LICENSE
 ├── pyproject.toml
 ├── uv.lock
 └── README.md
@@ -385,6 +393,50 @@ The local API is available at:
 The current API configuration uses OpenAI with `gpt-5.4-mini` for live investigation and a locally executed Sentence Transformers model for historical incident retrieval.
 
 The initial startup may take longer if the embedding model needs to be downloaded.
+
+## Running with Docker
+
+Build the application image:
+
+```bash
+docker build -t ai-incident-manager:0.1.0 .
+```
+
+Start the container using local API credentials:
+
+```bash
+docker run --rm --name ai-incident-manager -p 127.0.0.1:8001:8000 --env-file .env ai-incident-manager:0.1.0
+```
+
+Swagger UI: http://127.0.0.1:8001/docs
+
+The Docker image uses:
+
+- Python 3.12 and uv with locked dependencies.
+- CPU-only PyTorch on Linux.
+- A pre-downloaded local embedding model.
+- A non-root runtime user.
+- Runtime environment variables for API credentials.
+
+Development dependencies, notebooks, and secrets are excluded from the image.
+
+### Continuous Integration
+
+GitHub Actions runs automated validation on pushes and pull requests targeting
+the main branch.
+
+The CI workflow includes:
+
+- Dependency installation from the lockfile.
+- Ruff linting.
+- Pytest execution.
+- Docker image construction.
+- Container startup and API health verification.
+
+No live LLM requests or API credentials are required by the CI workflow.
+
+The current workflow validates the application but does not automatically
+deploy it to production.
 
 ### Example Investigation
 
