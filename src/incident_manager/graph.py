@@ -35,11 +35,23 @@ class AgentState(TypedDict):
 
 
 class IncidentGraphAgent:
-    def __init__(self, client: AsyncOpenAI, model: str, max_turns: int = 5,retriever: IncidentRetriever | None = None):
+    def __init__(
+    self,
+    client: AsyncOpenAI,
+    model: str,
+    max_turns: int = 5,
+    retriever: IncidentRetriever | None = None,
+    business_policy: str | None = None,
+):
         self.client = client
         self.model = model
         self.max_turns = max_turns
         self.retriever = retriever
+        self.system_prompt = SYSTEM_PROMPT
+
+        if business_policy:
+            self.system_prompt += "\n\n" + business_policy
+
         self.graph = self.build_graph()
 
     async def investigate(self, state: AgentState) -> dict:
