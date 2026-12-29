@@ -16,6 +16,7 @@ RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev --no-ins
 
 COPY src/ ./src/
 COPY data/ ./data/
+COPY evaluation/policy.md ./evaluation/policy.md
 
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev
 

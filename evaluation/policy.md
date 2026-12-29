@@ -86,3 +86,30 @@ not solely on the original ticket type.
 
 Service requests are evaluated on ticket type classification.
 Incident-specific metrics exclude service requests.
+
+## Priority Rules
+
+- Critical: widespread production outage blocking a critical
+  business process without a workaround.
+- High: significant production impact or a confirmed blocker
+  for a planned release, without a reasonable workaround.
+- Medium: limited operational impact, partial degradation,
+  or a pre-production issue that does not block a release.
+- Low: minor issue without significant operational impact.
+
+Application criticality alone does not determine incident priority.
+
+When impact information is insufficient to determine priority,
+return null rather than adopting the original ticket priority.
+
+## Ownership Rules
+
+- Determine application ownership using the application catalog.
+- Distinguish application ownership from technical teams
+  that may need to be consulted.
+- Recommend reassignment when the current assignee differs
+  from the verified application owner.
+- Return null for reassignment when ownership or current
+  assignment cannot be determined.
+
+Do not invent application ownership or team responsibilities.

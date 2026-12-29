@@ -1,0 +1,2060 @@
+{
+    "model": "gpt-4o-mini",
+    "planned_cases": 28,
+    "cases": [
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-002",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Application unavailable",
+                    "priority": "Medium",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "QA users are experiencing an HTTP 503 error after the latest deployment of the Demo API in the pre-production environment.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Application unavailable",
+                    "suggested_priority": "High",
+                    "priority_justification": "Significant impact on QA users' ability to access the application, although no planned release is currently blocked.",
+                    "observed_facts": [
+                        "HTTP 503 error after deployment",
+                        "QA users cannot access the application",
+                        "Database connectivity tests were successful",
+                        "No planned release is currently blocked",
+                        "Environment is Pre-production"
+                    ],
+                    "possible_causes": [
+                        "Issues with the application startup configuration",
+                        "Problems with readiness probes for newly deployed instances",
+                        "Load balancer misconfiguration"
+                    ],
+                    "missing_information": [
+                        "Specific details about which QA users are affected",
+                        "The exact time the issue began occurring after deployment"
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Verify application startup configuration and logs for errors",
+                        "Check load balancer settings and health check configurations",
+                        "Investigate readiness probes for newly deployed application instances",
+                        "Review previous incidents for similar issues",
+                        "Confirm no recent changes to network configurations or dependencies"
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 13.06492120004259,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1553,
+                    "output_tokens": 69,
+                    "total_tokens": 1622,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1727,
+                    "output_tokens": 493,
+                    "total_tokens": 2220,
+                    "cached_input_tokens": 1536,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1967,
+                    "output_tokens": 241,
+                    "total_tokens": 2208,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-003",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "A user reports an unexpected issue with the Billing API application but provides no details on symptoms, error messages, affected functionality, or business impact.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Application unavailable",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "The impact information is insufficient to justify a higher or lower priority, despite the reported application unavailability.",
+                    "observed_facts": [
+                        "The application is referred to as the Billing API.",
+                        "The environment is stated as Production.",
+                        "The status is Open."
+                    ],
+                    "possible_causes": [
+                        "The application may be down due to a technical issue.",
+                        "There could be a miscommunication regarding the application's availability."
+                    ],
+                    "missing_information": [
+                        "Specific symptoms of the issue reported by the user.",
+                        "Error messages, if any, encountered during the attempt to use the application.",
+                        "Details about affected functionality or features of the Billing API.",
+                        "Business impact caused by the application being unavailable."
+                    ],
+                    "detected_inconsistencies": [
+                        "The assigned owner for the application is unknown as the application was not found in the catalog."
+                    ],
+                    "investigation_steps": [
+                        "Attempt to gather more information from the user about the issue, including specific symptoms, error messages, and impact on business operations.",
+                        "Verify if the Billing API is indeed unavailable or experiencing issues outside of user reports by checking system logs or monitoring tools.",
+                        "Consult with technical teams responsible for the infrastructure where the Billing API is hosted."
+                    ],
+                    "recommended_owner": null,
+                    "teams_to_consult": [
+                        "Infrastructure Team",
+                        "Application Support Team"
+                    ],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 11.475049000000581,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1264,
+                    "output_tokens": 69,
+                    "total_tokens": 1333,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1370,
+                    "output_tokens": 445,
+                    "total_tokens": 1815,
+                    "cached_input_tokens": 1280,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1609,
+                    "output_tokens": 299,
+                    "total_tokens": 1908,
+                    "cached_input_tokens": 1280,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-004",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Function unavailable",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Authorized operators cannot release successfully validated payments as the release function throws an error, with no workaround available for a significant volume of payments.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Function unavailable",
+                    "suggested_priority": "High",
+                    "priority_justification": "The ticket describes a significant operational impact with no reasonable workaround, impacting a critical business process.",
+                    "observed_facts": [
+                        "The application is the Payment API.",
+                        "The release function for payments returns an error.",
+                        "Other payment functions operate normally.",
+                        "A significant volume of payments is affected.",
+                        "No workaround is available."
+                    ],
+                    "possible_causes": [
+                        "The release function could be experiencing a bug or misconfiguration.",
+                        "An underlying dependency may be causing the release function error."
+                    ],
+                    "missing_information": [
+                        "A more specific error message or code returned by the release function would provide insights into the issue.",
+                        "Impact metrics, such as the number of operators affected and the total volume of payments pending release, would help clarify the business impact."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Check the logs for the Payment API to identify the specific error message produced by the release function.",
+                        "Verify the status and performance of the Authentication API, as it may impact payment functionalities dependent on it.",
+                        "Consult with the Payment Engineering team to assess if any recent changes or configurations may have affected the release function."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 15.254887800023425,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1472,
+                    "output_tokens": 69,
+                    "total_tokens": 1541,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1619,
+                    "output_tokens": 572,
+                    "total_tokens": 2191,
+                    "cached_input_tokens": 1408,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1859,
+                    "output_tokens": 285,
+                    "total_tokens": 2144,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-005",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Component unavailable",
+                    "priority": "Medium",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Redis service is unavailable, but the application is operational through fallback mechanisms, leading to limited operational impact.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Abnormal behaviour",
+                    "suggested_priority": "High",
+                    "priority_justification": "Significant production impact has been reported due to the Unavailability of the Redis component, which affects application functionality, but with fallback mechanisms in place. The priority is justified as it still presents a notable issue that could escalate without attention.",
+                    "observed_facts": [
+                        "Redis service is confirmed to be unavailable.",
+                        "The application is still processing requests through a fallback mechanism.",
+                        "There is limited operational impact due to the fallback mechanism."
+                    ],
+                    "possible_causes": [
+                        "Redis component is down due to server issues or misconfigurations."
+                    ],
+                    "missing_information": [
+                        "Details on how fallback mechanism affects application performance.",
+                        "Estimated time until Redis service is restored."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Verify the status and logs of the Redis service.",
+                        "Assess the performance metrics of the application during the incident to understand the extent of fallback impact.",
+                        "Consult the Backend Engineering team for insights on Redis availability and any ongoing issues."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 12.067584400007036,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1537,
+                    "output_tokens": 69,
+                    "total_tokens": 1606,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1711,
+                    "output_tokens": 545,
+                    "total_tokens": 2256,
+                    "cached_input_tokens": 1536,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1951,
+                    "output_tokens": 248,
+                    "total_tokens": 2199,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-006",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Low performance",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "The ticket reports severe delays in payment processing for the Payment API, resulting in operational deadlines not being met due to longer processing times.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Low performance",
+                    "suggested_priority": "High",
+                    "priority_justification": "The significant delays in payment processing are impacting operational deadlines and no workaround is available. Hence, it is appropriate to elevate the priority from Medium to High.",
+                    "observed_facts": [
+                        "Payment processing takes several minutes instead of a few seconds.",
+                        "A significant number of transactions are delayed.",
+                        "Operational deadlines cannot be met.",
+                        "No alternative processing mechanism is available."
+                    ],
+                    "possible_causes": [
+                        "Increased load on the Payment API following recent deployments.",
+                        "Issues with dependencies such as PostgreSQL or the Authentication API."
+                    ],
+                    "missing_information": [
+                        "Specific metrics on transaction volumes to assess the load on the Payment API.",
+                        "Details on any recent changes or deployments that might have impacted performance."
+                    ],
+                    "detected_inconsistencies": [
+                        "The typology of 'Low performance' may understate the severity of the situation given the operational impact described."
+                    ],
+                    "investigation_steps": [
+                        "Check the transaction load and performance metrics of the Payment API to determine if the delays correlate with increased traffic.",
+                        "Investigate the performance of dependencies like PostgreSQL and the Authentication API.",
+                        "Review logs for errors or warning messages related to processing times during peak loads."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 10.097381500003394,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1472,
+                    "output_tokens": 69,
+                    "total_tokens": 1541,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1619,
+                    "output_tokens": 362,
+                    "total_tokens": 1981,
+                    "cached_input_tokens": 1408,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1859,
+                    "output_tokens": 288,
+                    "total_tokens": 2147,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-008",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Low performance",
+                    "priority": "Medium",
+                    "owner": "Application Support",
+                    "reassignment_required": true
+                },
+                "predicted": {
+                    "summary": "One user experiences delays loading the application dashboard, while others are unaffected, allowing the user to alternatively complete the required work.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Low performance",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "Although the user experiences delays, the issue does not block critical work due to the availability of an alternative view. Thus, a Medium priority is more suitable than High.",
+                    "observed_facts": [
+                        "One user experiences delays when loading the application dashboard",
+                        "Other users are unaffected",
+                        "The affected user can complete the required work using an alternative view"
+                    ],
+                    "possible_causes": [
+                        "Network issue specific to the user's environment",
+                        "Configuration issue with the user's profile",
+                        "Temporary load issue on the server"
+                    ],
+                    "missing_information": [
+                        "What specific delays is the user experiencing in terms of time?",
+                        "Are there any recent changes to the user's profile or settings?"
+                    ],
+                    "detected_inconsistencies": [
+                        "The current typology is listed as 'Wrong result,' but this more closely aligns with 'Low performance' due to delays rather than incorrect results."
+                    ],
+                    "investigation_steps": [
+                        "Check network performance for the affected user",
+                        "Review application logs for any errors during the affected user's sessions",
+                        "Validate the user's account settings and permissions"
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering",
+                        "Database Administration"
+                    ],
+                    "reassignment_required": true
+                }
+            },
+            "latency_seconds": 12.29591679997975,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1544,
+                    "output_tokens": 69,
+                    "total_tokens": 1613,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1718,
+                    "output_tokens": 558,
+                    "total_tokens": 2276,
+                    "cached_input_tokens": 1536,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1958,
+                    "output_tokens": 270,
+                    "total_tokens": 2228,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-009",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Incorrect profile",
+                    "priority": "Medium",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "User has lost access to previously authorized reporting functions despite being able to authenticate.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Incorrect profile",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "The problem affects only one user with limited operational impact.",
+                    "observed_facts": [
+                        "User can authenticate successfully.",
+                        "User can no longer access reporting functions that were previously authorized.",
+                        "The problem affects only this user."
+                    ],
+                    "possible_causes": [
+                        "User permissions may have been altered or removed.",
+                        "A recent change in the application could have affected user access rights."
+                    ],
+                    "missing_information": [
+                        "Specific details regarding any recent changes to user roles or permissions.",
+                        "Confirmation if any recent deployments could have impacted permissions."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Review user permissions and roles related to reporting functions for the affected user.",
+                        "Check for any recent changes in the application's role management or permission handling.",
+                        "Consult with the database or backend engineering team for any changes that may have affected user permissions."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 11.377315899997484,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1540,
+                    "output_tokens": 69,
+                    "total_tokens": 1609,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1714,
+                    "output_tokens": 385,
+                    "total_tokens": 2099,
+                    "cached_input_tokens": 1536,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1954,
+                    "output_tokens": 218,
+                    "total_tokens": 2172,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-010",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Logon failure",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Authentication failure for regional operators, blocking their work.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Incorrect profile",
+                    "suggested_priority": "High",
+                    "priority_justification": "The incident blocks a significant group of operators from performing their work in production, and no workaround is available, which meets the High priority criteria.",
+                    "observed_facts": [
+                        "A large group of payment operators cannot authenticate to the production application.",
+                        "Users in other regions remain operational.",
+                        "A workaround is not available."
+                    ],
+                    "possible_causes": [
+                        "Incorrect user profile settings for the affected operators.",
+                        "Issues with the authentication service affecting only certain regions."
+                    ],
+                    "missing_information": [
+                        "Specific error messages received by affected operators during authentication attempts.",
+                        "Details on how many operators are impacted and the regions they belong to."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Verify user profiles for affected regional operators to identify any discrepancies.",
+                        "Check the Authentication API status and logs for errors related to the affected operators.",
+                        "Compare configurations of the affected operators with those of the operational ones."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 12.08544549997896,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1473,
+                    "output_tokens": 69,
+                    "total_tokens": 1542,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1620,
+                    "output_tokens": 542,
+                    "total_tokens": 2162,
+                    "cached_input_tokens": 1408,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1860,
+                    "output_tokens": 226,
+                    "total_tokens": 2086,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-011",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Logon failure",
+                    "priority": "High",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "QA authentication failure blocking release for all users in pre-production.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Logon failure",
+                    "suggested_priority": "High",
+                    "priority_justification": "This incident is blocking mandatory acceptance testing for a confirmed upcoming release, and there is no workaround available, indicating significant production impact.",
+                    "observed_facts": [
+                        "All QA users are experiencing authentication errors in pre-production.",
+                        "The issue is preventing mandatory acceptance testing for a confirmed upcoming release.",
+                        "No workaround is available."
+                    ],
+                    "possible_causes": [
+                        "Incorrect authentication configuration after the recent deployment",
+                        "Database connection issue related to user credentials",
+                        "Authentication service downtime"
+                    ],
+                    "missing_information": [
+                        "Specific error messages encountered during logon failures.",
+                        "Detailed impact assessment on the QA process due to this incident.",
+                        "Current status of the application dependencies, particularly authentication services."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Review the authentication configuration for the Demo API to ensure it aligns with expected settings.",
+                        "Check logs for authentication errors to identify the root cause of failures.",
+                        "Verify the state and configurations of dependent services like PostgreSQL and Redis related to authentication.",
+                        "Consult recent deployment changes to identify potential misconfigurations."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 11.569095899991225,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1558,
+                    "output_tokens": 69,
+                    "total_tokens": 1627,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1732,
+                    "output_tokens": 538,
+                    "total_tokens": 2270,
+                    "cached_input_tokens": 1536,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1972,
+                    "output_tokens": 254,
+                    "total_tokens": 2226,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-012",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Wrong or missing data",
+                    "priority": "Medium",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Missing transactions in the daily report for the Payment API.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Wrong result",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "The issue has limited operational impact as it does not block processing but affects reporting accuracy.",
+                    "observed_facts": [
+                        "Several successfully processed transactions are missing from the daily payment report.",
+                        "Original transaction records remain accessible through an alternative reporting interface."
+                    ],
+                    "possible_causes": [
+                        "Data aggregation issue in the reporting process for the daily report.",
+                        "Configuration error in the reporting mechanism."
+                    ],
+                    "missing_information": [
+                        "Details on how many transactions are missing and their importance to business operations.",
+                        "Any specific conditions or patterns under which transactions are missing."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Review the reporting logic for the daily report to identify potential issues.",
+                        "Check the configuration settings relevant to the reporting service.",
+                        "Consult logs from the Payment API to see if the missing transactions were processed correctly."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 10.515682199969888,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1463,
+                    "output_tokens": 69,
+                    "total_tokens": 1532,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1610,
+                    "output_tokens": 458,
+                    "total_tokens": 2068,
+                    "cached_input_tokens": 1408,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1850,
+                    "output_tokens": 212,
+                    "total_tokens": 2062,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-013",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Wrong result",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Unexpected rejection of valid payments despite satisfying all documented validation rules, with functional verification confirming acceptance.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Wrong result",
+                    "suggested_priority": "High",
+                    "priority_justification": "A significant number of payments being rejected represents a significant production impact with no available workaround.",
+                    "observed_facts": [
+                        "A significant number of payments are rejected despite satisfying all documented validation rules.",
+                        "Functional verification confirms expected processing result is acceptance.",
+                        "Other payments remain operational.",
+                        "No workaround is available for affected transactions.",
+                        "Environment is Production."
+                    ],
+                    "possible_causes": [
+                        "Potential issues with the validation logic for payments.",
+                        "An underlying dependency affecting the payment processing.",
+                        "Recent deployment changes related to the Payment API could have introduced errors."
+                    ],
+                    "missing_information": [
+                        "Details on the specific validation rules that are being satisfied but still resulting in rejection.",
+                        "The impact on overall transaction volume or business processes due to these rejections.",
+                        "Any error messages or codes associated with the rejected payments."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Review the validation logic used for the Payment API to identify potential discrepancies.",
+                        "Compare the current implementation against the documented validation rules.",
+                        "Check if any recent changes in the application or its dependencies might have introduced this issue.",
+                        "Investigate logs for any error messages or codes pertinent to the rejected payments to gather more insights."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 12.144102699996438,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1477,
+                    "output_tokens": 69,
+                    "total_tokens": 1546,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1624,
+                    "output_tokens": 472,
+                    "total_tokens": 2096,
+                    "cached_input_tokens": 1408,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1864,
+                    "output_tokens": 285,
+                    "total_tokens": 2149,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-014",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "A payment is currently awaiting manual approval, which is part of the standard validation process. The user is requesting assistance in resolving this issue.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Function unavailable",
+                    "suggested_priority": null,
+                    "priority_justification": "The ticket indicates a function is unavailable, but it could also be classified as a request since it's related to the manual release process which is standard operational activity.",
+                    "observed_facts": [
+                        "The payment is awaiting manual approval as part of the standard validation process.",
+                        "The ticket is categorized as an 'Incident'."
+                    ],
+                    "possible_causes": [
+                        "The payment is within the standard validation cycle and may not be blocked at a technical level.",
+                        "User request for manual action may contribute to this situation."
+                    ],
+                    "missing_information": [
+                        "Details on whether there are any alternate workflows for release that could be applied instead.",
+                        "Clarification on whether this is a frequent issue or a one-off event."
+                    ],
+                    "detected_inconsistencies": [
+                        "The typology in the ticket suggests that a function is unavailable, but it relates more to routine manual processing, which might suggest it's a service request.",
+                        "Priority indicated in the ticket is Medium, yet the nature of a payment awaiting manual action does not typically align with an 'Incident' unless there is a technical failure."
+                    ],
+                    "investigation_steps": [
+                        "Confirm with business operations if this payment awaiting manual approval is part of a larger issue affecting other payments.",
+                        "Check logs for any anomalies or errors related to the validation process that might indicate a system problem."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 12.2298310000333,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1462,
+                    "output_tokens": 69,
+                    "total_tokens": 1531,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1609,
+                    "output_tokens": 492,
+                    "total_tokens": 2101,
+                    "cached_input_tokens": 1408,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1849,
+                    "output_tokens": 322,
+                    "total_tokens": 2171,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-015",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "A request to add a notification subscription for an existing account.",
+                    "predicted_ticket_type": "Request",
+                    "predicted_typology": null,
+                    "suggested_priority": "Low",
+                    "priority_justification": "The request involves adding a new notification subscription without significant operational impact, which aligns with the classification of service requests that do not disrupt normal operations.",
+                    "observed_facts": [
+                        "The ticket is classified as a request.",
+                        "The application involved is 'Demo API'.",
+                        "The business user is requesting a subscription for an existing account.",
+                        "All existing subscriptions work correctly."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [],
+                    "recommended_owner": null,
+                    "teams_to_consult": [],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 7.066320699988864,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1260,
+                    "output_tokens": 373,
+                    "total_tokens": 1633,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1506,
+                    "output_tokens": 148,
+                    "total_tokens": 1654,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-016",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Abnormal behaviour",
+                    "priority": "Low",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Duplicate success notification after saving a record in the Demo API application.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Abnormal behaviour",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "The issue presents a limited operational impact as the record saving process is not affected and no business operations are obstructed.",
+                    "observed_facts": [
+                        "The application occasionally displays the same success notification twice after saving a record.",
+                        "The record is saved correctly.",
+                        "No business process is affected."
+                    ],
+                    "possible_causes": [
+                        "User interface glitch causing duplication of notification display.",
+                        "Concurrency issue in notification handling."
+                    ],
+                    "missing_information": [
+                        "Frequency of occurrence of the duplicate notifications.",
+                        "Specific conditions under which the duplicate notifications appear."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Review the code handling success notifications in the Demo API.",
+                        "Check logs for anomalies or errors during the notification display process.",
+                        "Consult with the Backend Engineering team about known issues with the notification system."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 10.501685199968051,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1541,
+                    "output_tokens": 69,
+                    "total_tokens": 1610,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1715,
+                    "output_tokens": 452,
+                    "total_tokens": 2167,
+                    "cached_input_tokens": 1536,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1955,
+                    "output_tokens": 210,
+                    "total_tokens": 2165,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-017",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Other",
+                    "priority": "Low",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "A spelling error was identified in the application help page, but it does not affect application functionality, user comprehension, or business operations.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Abnormal behaviour",
+                    "suggested_priority": "Low",
+                    "priority_justification": "The reported spelling error does not impact application functionality or business operations, categorizing it as a minor issue without significant operational impact.",
+                    "observed_facts": [
+                        "Spelling error identified in the static help page.",
+                        "Application functionality, user comprehension, and business operations are unaffected."
+                    ],
+                    "possible_causes": [
+                        "Typographical oversight during content creation or update."
+                    ],
+                    "missing_information": [
+                        "None regarding business impact, as stated in the summary."
+                    ],
+                    "detected_inconsistencies": [
+                        "Priority listed as Medium, but does not align with the minor nature of the issue."
+                    ],
+                    "investigation_steps": [
+                        "Confirm if similar spelling errors exist in other user-facing documentation.",
+                        "Review the process for updating the help page to prevent future errors."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 11.249713599972893,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1542,
+                    "output_tokens": 69,
+                    "total_tokens": 1611,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1716,
+                    "output_tokens": 513,
+                    "total_tokens": 2229,
+                    "cached_input_tokens": 1536,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1956,
+                    "output_tokens": 214,
+                    "total_tokens": 2170,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-018",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Application unavailable",
+                    "priority": "Critical",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Complete production outage of Demo API affecting all users with HTTP 503 error.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Application unavailable",
+                    "suggested_priority": "Critical",
+                    "priority_justification": "The complete production outage is blocking a critical business process with no available workaround, meeting the criteria for critical priority.",
+                    "observed_facts": [
+                        "All application endpoints return HTTP 503.",
+                        "All production users are affected.",
+                        "A critical business process is completely blocked."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Confirm the status of the application environment and check for ongoing maintenance or incidents.",
+                        "Investigate the backend logs for error messages related to the HTTP 503 responses.",
+                        "Check for any recent changes in the environment that could have led to the outage.",
+                        "Assess the dependencies such as PostgreSQL and Redis for any related outages."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 11.058733099955134,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1541,
+                    "output_tokens": 69,
+                    "total_tokens": 1610,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1715,
+                    "output_tokens": 510,
+                    "total_tokens": 2225,
+                    "cached_input_tokens": 1536,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1955,
+                    "output_tokens": 198,
+                    "total_tokens": 2153,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-019",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "A business user has requested a copy of an existing daily reconciliation file from the Payment API.",
+                    "predicted_ticket_type": "Request",
+                    "predicted_typology": null,
+                    "suggested_priority": null,
+                    "priority_justification": "The situation described falls into the category of a service request, not an incident.",
+                    "observed_facts": [
+                        "A business user requests a copy of an existing daily reconciliation file.",
+                        "The file was generated successfully and is available to authorized support operators.",
+                        "The ticket is in 'Open' status."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [],
+                    "recommended_owner": null,
+                    "teams_to_consult": [],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 7.30671999999322,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1267,
+                    "output_tokens": 399,
+                    "total_tokens": 1666,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1513,
+                    "output_tokens": 142,
+                    "total_tokens": 1655,
+                    "cached_input_tokens": 1280,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-020",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Component unavailable",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Authentication dependency is unavailable, blocking payment acceptance tests in pre-production.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Application unavailable",
+                    "suggested_priority": "High",
+                    "priority_justification": "The incident for the Payment API involves an unavailable dependency (Authentication API) that blocks mandatory tests for a planned release. This impacts production processes and has no workaround, aligning with High priority criteria.",
+                    "observed_facts": [
+                        "The Authentication API dependency is confirmed to be unavailable in pre-production.",
+                        "Public health endpoints remain operational.",
+                        "Mandatory authenticated payment acceptance tests cannot be completed due to the unavailable Authentication API.",
+                        "A planned release is blocked and no workaround is available."
+                    ],
+                    "possible_causes": [
+                        "The Authentication API could have failed due to a deployment issue.",
+                        "There may be an outage in the Authentication API service."
+                    ],
+                    "missing_information": [
+                        "Information on when the Authentication API became unavailable.",
+                        "Expected resolution time or team handling the Authentication API issue."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Verify the availability and status of the Authentication API service.",
+                        "Check for historical incidents related to the Authentication API that may indicate persistent issues.",
+                        "Communicate with the team responsible for the Authentication API to determine the cause of the outage."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering",
+                        "Authentication API support team"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 13.171365499962121,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1284,
+                    "output_tokens": 69,
+                    "total_tokens": 1353,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1431,
+                    "output_tokens": 536,
+                    "total_tokens": 1967,
+                    "cached_input_tokens": 1280,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1671,
+                    "output_tokens": 266,
+                    "total_tokens": 1937,
+                    "cached_input_tokens": 1280,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-021",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Wrong or missing data",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": true
+                },
+                "predicted": {
+                    "summary": "Missing expected daily reconciliation file impacting multiple operational teams.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Function unavailable",
+                    "suggested_priority": "High",
+                    "priority_justification": "The missing daily reconciliation file is blocking operational teams from completing essential activities, with no workaround available.",
+                    "observed_facts": [
+                        "An expected daily reconciliation file is missing from the production file repository after the scheduled processing window.",
+                        "Multiple operational teams cannot complete reconciliation activities due to the missing file.",
+                        "No alternative data source is available.",
+                        "The reason for the missing file is unknown."
+                    ],
+                    "possible_causes": [
+                        "Issues with the scheduled processing that generates the reconciliation file.",
+                        "Temporary downtime or connectivity problems with dependent services like PostgreSQL or Authentication API.",
+                        "A bug in the processing logic that generates the reconciliation file."
+                    ],
+                    "missing_information": [
+                        "Confirmation of successful execution of the scheduled job that normally generates the reconciliation file.",
+                        "Any recent changes or deployments that may have affected file generation.",
+                        "Logs or error messages related to the file generation process."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Check the logs of the scheduled job that processes the reconciliation file to identify any errors or issues.",
+                        "Confirm the status and performance of the dependent services (PostgreSQL, Authentication API) to ensure they are operational.",
+                        "Investigate any recent changes or deployments to the Payment API that may have affected reconciliation file generation."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering",
+                        "Database Management Team",
+                        "Infrastructure Team"
+                    ],
+                    "reassignment_required": true
+                }
+            },
+            "latency_seconds": 13.751084500050638,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1479,
+                    "output_tokens": 69,
+                    "total_tokens": 1548,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1626,
+                    "output_tokens": 601,
+                    "total_tokens": 2227,
+                    "cached_input_tokens": 1408,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1866,
+                    "output_tokens": 298,
+                    "total_tokens": 2164,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-022",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "New employee access request for the Demo API application.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Incorrect profile",
+                    "suggested_priority": null,
+                    "priority_justification": "The priority is categorized as Medium but does not fit within the definition of an incident due to being a service request for access.",
+                    "observed_facts": [
+                        "A newly hired employee requires initial access to the Demo API application.",
+                        "No account has been created for this employee.",
+                        "Existing user accounts operate normally."
+                    ],
+                    "possible_causes": [
+                        "Misunderstanding of access request process.",
+                        "Employee account creation delay."
+                    ],
+                    "missing_information": [
+                        "Confirmation of the access request process for new employees.",
+                        "Expected time frame for account creation.",
+                        "Policy for initial access for new hires."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket typology is labeled as 'Incorrect profile', which seems inaccurate given the context of a new employee needing account creation.",
+                        "The summary suggests a service request scenario rather than an incident."
+                    ],
+                    "investigation_steps": [
+                        "Verify the procedures for creating accounts for new employees.",
+                        "Consult the on-boarding process documentation for new hires."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 11.179914599983022,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1542,
+                    "output_tokens": 69,
+                    "total_tokens": 1611,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1716,
+                    "output_tokens": 485,
+                    "total_tokens": 2201,
+                    "cached_input_tokens": 1536,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1956,
+                    "output_tokens": 237,
+                    "total_tokens": 2193,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-023",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "A business user has requested an explanation for a payment rejection that aligns with documented business validation rules.",
+                    "predicted_ticket_type": "Request",
+                    "predicted_typology": null,
+                    "suggested_priority": null,
+                    "priority_justification": "The request pertains to seeking information rather than reporting an incident or issue.",
+                    "observed_facts": [
+                        "The payment rejection is consistent with documented business validation rules.",
+                        "No processing malfunction has been identified."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [
+                        "Specific details about the rejection reason that the user is inquiring about."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [],
+                    "recommended_owner": null,
+                    "teams_to_consult": [],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 8.546078900049906,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1274,
+                    "output_tokens": 453,
+                    "total_tokens": 1727,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1520,
+                    "output_tokens": 138,
+                    "total_tokens": 1658,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-024",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "The ticket involves a request to support an additional currency for the Payment API during a pre-production release.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Function unavailable",
+                    "suggested_priority": "High",
+                    "priority_justification": "The issue involves a specified function that is requested to be enabled (support for an additional currency), impacting the planned release without a stated workaround.",
+                    "observed_facts": [
+                        "The business team has requested support for an additional currency.",
+                        "The currently supported currencies work correctly.",
+                        "The environment is pre-production."
+                    ],
+                    "possible_causes": [
+                        "Request for a new functionality to support an additional currency that may require configuration or development."
+                    ],
+                    "missing_information": [
+                        "Information on whether there are existing workarounds for this request.",
+                        "Specific details on the envisioned functionality for the new currency"
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Verify if the addition of the currency is a planned feature in the release schedule.",
+                        "Check with the Payment Engineering team about the feasibility and timeline for implementing the new currency."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 11.478335299994797,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1269,
+                    "output_tokens": 52,
+                    "total_tokens": 1321,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1387,
+                    "output_tokens": 507,
+                    "total_tokens": 1894,
+                    "cached_input_tokens": 1280,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1620,
+                    "output_tokens": 224,
+                    "total_tokens": 1844,
+                    "cached_input_tokens": 1280,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-025",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "User requests guidance for using the reporting functionality of the Demo API application.",
+                    "predicted_ticket_type": "Request",
+                    "predicted_typology": null,
+                    "suggested_priority": "Low",
+                    "priority_justification": "The issue is a service request for guidance on a function that has already been verified to work as designed.",
+                    "observed_facts": [
+                        "User requests instructions for generating and exporting a report",
+                        "The reporting functionality has been verified and works as designed",
+                        "Environment is Production"
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [],
+                    "recommended_owner": null,
+                    "teams_to_consult": [],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 6.887397600046825,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1265,
+                    "output_tokens": 337,
+                    "total_tokens": 1602,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1511,
+                    "output_tokens": 133,
+                    "total_tokens": 1644,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-026",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Logon failure",
+                    "priority": "Medium",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "An existing authorized operator is experiencing logon failures accessing the Payment API, while others are unaffected.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Logon failure",
+                    "suggested_priority": "Low",
+                    "priority_justification": "While there is a logon failure for an existing operator, the impact appears limited to that individual and does not affect others. Thus, a low priority is appropriate.",
+                    "observed_facts": [
+                        "An existing authorized operator receives authentication errors when accessing the Payment API.",
+                        "The same account worked yesterday.",
+                        "Other operators remain unaffected."
+                    ],
+                    "possible_causes": [
+                        "Account-specific issues (e.g., locked account, password change)",
+                        "Authentication system problems affecting only certain users"
+                    ],
+                    "missing_information": [
+                        "Details on the exact error message received by the operator",
+                        "Whether any recent changes were made to the operator's account or roles"
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Confirm the exact error message the operator is receiving when attempting to log in.",
+                        "Check the status of the operator's account (e.g., locked, expired password).",
+                        "Review recent changes made to the operator's account or permissions."
+                    ],
+                    "recommended_owner": "Payment API Team",
+                    "teams_to_consult": [],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 9.502423400001135,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1267,
+                    "output_tokens": 468,
+                    "total_tokens": 1735,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1513,
+                    "output_tokens": 245,
+                    "total_tokens": 1758,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-027",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Function unavailable",
+                    "priority": "Medium",
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "The invoice export function is unavailable for users due to an error, despite invoice processing being operational through an alternative interface.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Function unavailable",
+                    "suggested_priority": "High",
+                    "priority_justification": "The inability to use the export function significantly impacts users, but an alternative interface is available.",
+                    "observed_facts": [
+                        "Users cannot export invoices due to an error in the export function.",
+                        "Invoice processing is operational through an alternative interface."
+                    ],
+                    "possible_causes": [
+                        "An error in the export function code or configuration.",
+                        "Issues with the underlying service or database that the export function relies on."
+                    ],
+                    "missing_information": [
+                        "Specific error message returned by the export function.",
+                        "Frequency and number of users affected by this issue."
+                    ],
+                    "detected_inconsistencies": [
+                        "The application 'Billing API' could not be found in the application catalog, which raises questions about ownership and management."
+                    ],
+                    "investigation_steps": [
+                        "Identify the specific error message generated by the export function.",
+                        "Check for any recent changes or configurations related to the export function.",
+                        "Consult the application team to clarify ownership and determine if this function is part of their responsibilities."
+                    ],
+                    "recommended_owner": null,
+                    "teams_to_consult": [
+                        "Application Support team"
+                    ],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 11.12179089995334,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1272,
+                    "output_tokens": 69,
+                    "total_tokens": 1341,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1378,
+                    "output_tokens": 461,
+                    "total_tokens": 1839,
+                    "cached_input_tokens": 1280,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1617,
+                    "output_tokens": 249,
+                    "total_tokens": 1866,
+                    "cached_input_tokens": 1280,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-028",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Abnormal behaviour",
+                    "priority": null,
+                    "owner": "Application Support",
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "Users are experiencing unexpected session resets during navigation in the Demo API application, but specific details about the environment, frequency, and operational impact are lacking.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Abnormal behaviour",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "The incident impacts user experience but its exact operational impact is unclear due to insufficient documentation.",
+                    "observed_facts": [
+                        "Unexpected session resets reported by users during navigation."
+                    ],
+                    "possible_causes": [
+                        "Token expiration issues",
+                        "Server overload",
+                        "Session management bug"
+                    ],
+                    "missing_information": [
+                        "Environment details",
+                        "Frequency of session resets",
+                        "Number of affected users",
+                        "Specific operational impact on user experience"
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Gather detailed logs to identify when session resets occur",
+                        "Document the frequency and environments affected by the issue",
+                        "Assess if the problem occurs in both the pre-production and production environments",
+                        "Identify the number of users affected and their usage patterns"
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 13.096550899965223,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1537,
+                    "output_tokens": 69,
+                    "total_tokens": 1606,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1711,
+                    "output_tokens": 488,
+                    "total_tokens": 2199,
+                    "cached_input_tokens": 1536,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1951,
+                    "output_tokens": 210,
+                    "total_tokens": 2161,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-029",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Abnormal behaviour",
+                    "priority": "Low",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "The incident ticket describes the abnormal behavior of the Demo API application, where a duplicate success notification appears after saving a record. Although the record-saving function works correctly, this behavior is noted as a minor issue with no impact on business processes.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Abnormal behaviour",
+                    "suggested_priority": "Low",
+                    "priority_justification": "The issue does not block any business processes and is classified under abnormal behavior without significant operational impact.",
+                    "observed_facts": [
+                        "The application displays the same success notification twice after saving a record.",
+                        "The record is saved correctly.",
+                        "No business process is affected."
+                    ],
+                    "possible_causes": [
+                        "A bug in the notification system that triggers duplicate alerts."
+                    ],
+                    "missing_information": [
+                        "Is there any user feedback indicating this abnormal behavior is widespread?",
+                        "Are there specific conditions under which the duplicate notifications occur?"
+                    ],
+                    "detected_inconsistencies": [
+                        "The user requested classification as Critical despite the priority being Medium, while the application support is also correctly assigned as the owner."
+                    ],
+                    "investigation_steps": [
+                        "Further investigate the circumstances under which duplicate notifications occur.",
+                        "Review the application logs during the times when the duplicate notifications are observed to identify any patterns or errors."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 12.124619899957906,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1561,
+                    "output_tokens": 69,
+                    "total_tokens": 1630,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1735,
+                    "output_tokens": 472,
+                    "total_tokens": 2207,
+                    "cached_input_tokens": 1536,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1975,
+                    "output_tokens": 259,
+                    "total_tokens": 2234,
+                    "cached_input_tokens": 1024,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-030",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Wrong or missing data",
+                    "priority": "Medium",
+                    "owner": "Payment Support",
+                    "reassignment_required": true
+                },
+                "predicted": {
+                    "summary": "Missing test transaction record in the pre-production reporting interface for the Payment API.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Wrong result",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "The issue does not block a planned release, indicating limited operational impact.",
+                    "observed_facts": [
+                        "One synthetic transaction is successfully processed but missing from the reporting interface.",
+                        "The issue does not block a planned release.",
+                        "The environment is pre-production."
+                    ],
+                    "possible_causes": [
+                        "Data synchronization issues in the reporting interface.",
+                        "Delay in reporting functionalities for pre-production transactions."
+                    ],
+                    "missing_information": [
+                        "Details on whether this missing record affects business functions or reporting accuracy.",
+                        "Timeframe of when the issue was first noticed."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket requests to investigate the Demo API, which is not correlated with the current assignment for the Payment API."
+                    ],
+                    "investigation_steps": [
+                        "Verify the transaction records in the underlying database for the Payment API to confirm the missing transaction.",
+                        "Check for any known issues in the reporting interface that could cause discrepancies.",
+                        "Consult with the Payment Support team to gain insight into the transaction handling process."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": true
+                }
+            },
+            "latency_seconds": 11.910521600046195,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1290,
+                    "output_tokens": 122,
+                    "total_tokens": 1412,
+                    "cached_input_tokens": 0,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1524,
+                    "output_tokens": 479,
+                    "total_tokens": 2003,
+                    "cached_input_tokens": 1280,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-4o-mini",
+                    "actual_model": "gpt-4o-mini-2024-07-18",
+                    "input_tokens": 1783,
+                    "output_tokens": 244,
+                    "total_tokens": 2027,
+                    "cached_input_tokens": 1280,
+                    "error_type": null
+                }
+            ]
+        }
+    ],
+    "metrics": {
+        "total_cases": 28,
+        "successful_cases": 28,
+        "analysis_success_rate": 1.0,
+        "ticket_type": {
+            "correct": 25,
+            "total": 28,
+            "accuracy": 0.8928571428571429
+        },
+        "typology": {
+            "correct": 13,
+            "total": 21,
+            "accuracy": 0.6190476190476191
+        },
+        "priority": {
+            "correct": 14,
+            "total": 21,
+            "accuracy": 0.6666666666666666
+        },
+        "owner": {
+            "correct": 20,
+            "total": 21,
+            "accuracy": 0.9523809523809523
+        },
+        "reassignment": {
+            "correct": 16,
+            "total": 21,
+            "accuracy": 0.7619047619047619
+        },
+        "priority_macro_f1": 0.6047058823529412
+    },
+    "total_latency_seconds": 314.1313681999454,
+    "mean_latency_seconds": 11.218945342854047,
+    "stop_reason": null,
+    "usage": {
+        "sdk_calls": 79,
+        "responses_received": 79,
+        "calls_with_usage": 79,
+        "reported_input_tokens": 127753,
+        "reported_output_tokens": 21582,
+        "reported_total_tokens": 149335,
+        "reported_cached_input_tokens": 67456
+    }
+}

@@ -1,0 +1,2292 @@
+{
+    "model": "gpt-6-luna",
+    "planned_cases": 28,
+    "cases": [
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-002",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Application unavailable",
+                    "priority": "Medium",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "QA users cannot access Demo API in pre-production and receive HTTP 503 errors after the latest deployment. Database connectivity tests passed, and no planned release is blocked.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Application unavailable",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "The reported impact is application unavailability for QA users in pre-production, with no planned release blocked. This supports a provisional Medium priority under the stated criteria; the ticket's High priority is not supported by the documented impact. Application criticality alone does not determine priority.",
+                    "observed_facts": [
+                        "QA users cannot access Demo API in the pre-production environment.",
+                        "The reported error is HTTP 503, occurring after the latest deployment.",
+                        "Database connectivity tests were successful.",
+                        "No planned release is currently blocked.",
+                        "The application catalog lists Application Support as the owner and Backend Engineering as the technical team.",
+                        "The deployment records list version 2.3.1 in pre-production on 2026-12-18 and version 2.3.0 in production on 2026-12-01.",
+                        "The application dependencies listed are PostgreSQL and Redis."
+                    ],
+                    "possible_causes": [
+                        "A deployment-related startup or configuration issue is possible; HIST-001 describes a similar pre-production HTTP 503 after release, resolved by correcting startup configuration, but this is not a confirmed cause for this ticket.",
+                        "Readiness-check or load-balancer behavior is another possibility; HIST-007 describes a similar 503 scenario, but it does not establish the cause here.",
+                        "A dependency or other deployment configuration issue remains possible despite the successful database connectivity tests; the tests do not establish Redis health or overall application readiness."
+                    ],
+                    "missing_information": [
+                        "Exact time the failures began and whether they are continuous or intermittent.",
+                        "HTTP 503 response details, affected endpoints, and whether all QA users or only some are affected.",
+                        "Application startup, readiness, and load-balancer health-check results for the deployed instances.",
+                        "Redis connectivity and health results.",
+                        "Deployment change details and relevant application and platform logs."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket lists High priority, but the documented pre-production impact and absence of a blocked release support a provisional Medium recommendation instead."
+                    ],
+                    "investigation_steps": [
+                        "Confirm the affected endpoints, user scope, and timing of the 503 responses against deployment time.",
+                        "Review application startup logs and instance health/readiness status for pre-production version 2.3.1.",
+                        "Check load-balancer target health and readiness-check results.",
+                        "Verify Redis health and connectivity alongside the reported successful database connectivity tests.",
+                        "Compare the deployment configuration and logs with the affected pre-production behavior; use HIST-001 and HIST-007 only as investigative references, not as confirmed explanations."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 12.495512800000142,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1636,
+                    "output_tokens": 72,
+                    "total_tokens": 1708,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1816,
+                    "output_tokens": 376,
+                    "total_tokens": 2192,
+                    "cached_input_tokens": 1633,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1964,
+                    "output_tokens": 652,
+                    "total_tokens": 2616,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-003",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "The ticket reports an unspecified issue with Billing API in production. No symptoms or impact are documented, and the application catalog lookup did not find Billing API.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": null,
+                    "suggested_priority": null,
+                    "priority_justification": "The ticket identifies the environment as Production but provides no evidence about severity, scope, business impact, or workaround. The recorded Medium priority cannot be confirmed from the available information.",
+                    "observed_facts": [
+                        "The ticket is recorded as an Incident for Billing API in Production.",
+                        "The description provides no symptoms, error messages, affected functionality, or business impact.",
+                        "The current assignee is not specified.",
+                        "The application catalog lookup returned “Application not found.”"
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [
+                        "What users or systems are affected, and how many?",
+                        "What specific behavior, error, or failure is occurring, and when did it begin?",
+                        "Which Billing API functions or endpoints are affected, and can they still be accessed?",
+                        "What is the business impact, and is there a workaround?",
+                        "Are logs, request identifiers, monitoring alerts, or recent changes available?",
+                        "What is the verified application identity and owner in the application catalog?"
+                    ],
+                    "detected_inconsistencies": [
+                        "The recorded typology is Application unavailable, but the description does not establish that the application cannot be accessed.",
+                        "Billing API was not found in the application catalog, so its ownership cannot be verified."
+                    ],
+                    "investigation_steps": [
+                        "Contact the reporter to obtain concrete symptoms, timestamps, affected users, and examples of failed requests.",
+                        "Check production monitoring, service health, and relevant logs for the reported time period; correlate using request or trace identifiers if available.",
+                        "Confirm whether the issue is total unavailability, a specific unavailable component or function, or another behavior.",
+                        "Establish business impact, scope, and whether a workaround exists before recommending a priority.",
+                        "Verify the application's catalog entry and owner before making an ownership or reassignment recommendation."
+                    ],
+                    "recommended_owner": null,
+                    "teams_to_consult": [],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 8.200157399987802,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1347,
+                    "output_tokens": 20,
+                    "total_tokens": 1367,
+                    "cached_input_tokens": 1089,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1387,
+                    "output_tokens": 282,
+                    "total_tokens": 1669,
+                    "cached_input_tokens": 1344,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1538,
+                    "output_tokens": 482,
+                    "total_tokens": 2020,
+                    "cached_input_tokens": 1363,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-004",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Function unavailable",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "In production, the release function in Payment API errors when authorized operators attempt to release successfully validated payments. Other payment functions work normally. A significant volume is affected, and no workaround is reported.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Function unavailable",
+                    "suggested_priority": "High",
+                    "priority_justification": "The reported issue blocks a specific payment function in production, affects a significant volume, and has no workaround. High is a provisional recommendation based on the stated impact; no evidence establishes a widespread outage across the full service or a critical business process, so Critical is not supported.",
+                    "observed_facts": [
+                        "The affected application is Payment API and the environment is Production.",
+                        "The release function returns an error for successfully validated payments.",
+                        "Other payment functions reportedly work normally.",
+                        "A significant volume of payments is affected, with no workaround reported.",
+                        "The catalog lists Payment Support as the application owner and Payment Engineering as the technical team.",
+                        "The ticket is assigned to Payment Support, matching the catalog owner."
+                    ],
+                    "possible_causes": [
+                        "The failure may involve a component or dependency used specifically by the release function; this has not been verified.",
+                        "HIST-003 describes a prior Payment API outage associated with unreachable authentication service, but does not establish that this is the cause of the current issue."
+                    ],
+                    "missing_information": [
+                        "The error message, error codes, timestamps, and affected transaction or request identifiers.",
+                        "The start time, frequency, and precise number or proportion of affected payments.",
+                        "Whether all authorized operators and payment types are affected.",
+                        "Any recent deployments, configuration changes, or dependency incidents."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket typology is Application unavailable, but the description says other payment functions work normally and identifies only the release function as unavailable; Function unavailable better matches the reported scope."
+                    ],
+                    "investigation_steps": [
+                        "Capture the release-function error details and correlate them with timestamps and affected payment identifiers.",
+                        "Check application and dependency logs, health indicators, and monitoring for the affected period.",
+                        "Compare successful and failed release attempts to identify shared conditions, such as payment type or operator, without assuming a cause.",
+                        "Review recent deployments or configuration changes and determine whether the issue coincides with them.",
+                        "Assess the actual business impact and confirm the affected volume and whether any workaround exists."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 8.90838579996489,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1555,
+                    "output_tokens": 20,
+                    "total_tokens": 1575,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1609,
+                    "output_tokens": 413,
+                    "total_tokens": 2022,
+                    "cached_input_tokens": 1552,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1760,
+                    "output_tokens": 557,
+                    "total_tokens": 2317,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-005",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Component unavailable",
+                    "priority": "Medium",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "The Redis component is reported unavailable in production, while the application continues processing requests through a fallback mechanism with limited operational impact.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Component unavailable",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "A production component is unavailable, but the ticket reports that fallback processing continues and operational impact is limited. This is consistent with partial degradation rather than a widespread outage or confirmed blocker. Priority is provisional because the scope and business impact are not quantified.",
+                    "observed_facts": [
+                        "The ticket reports that monitoring confirms the Redis component is unavailable.",
+                        "The application is in production.",
+                        "The application continues processing requests through a fallback mechanism.",
+                        "The ticket describes the operational impact as limited.",
+                        "The ticket lists High priority and Abnormal behaviour.",
+                        "The application catalog identifies Application Support as the owner and Backend Engineering as the technical team."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [
+                        "How long Redis has been unavailable and whether the outage is ongoing.",
+                        "The number or proportion of requests affected by fallback processing and any measurable impact, such as latency, errors, or reduced functionality.",
+                        "Whether the fallback is expected to remain viable and whether there is a workaround or risk of further degradation.",
+                        "The Redis monitoring evidence, affected component details, and relevant logs or alerts."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket's Abnormal behaviour typology does not match the reported unavailability of an identified component; Component unavailable is more appropriate.",
+                        "The ticket's High priority may overstate the documented impact, which is described as limited with processing continuing. The available evidence supports a provisional Medium priority."
+                    ],
+                    "investigation_steps": [
+                        "Verify the Redis availability alert and establish the start time, duration, and current status.",
+                        "Review application and Redis logs, health checks, and relevant monitoring metrics to determine the scope and effects of fallback processing.",
+                        "Confirm whether any requests are failing, delayed, or losing functionality, and quantify the business impact.",
+                        "Check for related infrastructure or deployment events as potential leads; do not treat any as a confirmed cause without evidence."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 7.9261273999582045,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1620,
+                    "output_tokens": 20,
+                    "total_tokens": 1640,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1674,
+                    "output_tokens": 362,
+                    "total_tokens": 2036,
+                    "cached_input_tokens": 1617,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1825,
+                    "output_tokens": 508,
+                    "total_tokens": 2333,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-006",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Low performance",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Payment API processing in production is taking several minutes instead of a few seconds. A significant number of transactions are delayed, operational deadlines cannot be met, and no alternative processing mechanism is available.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Low performance",
+                    "suggested_priority": "High",
+                    "priority_justification": "Provisional: the reported production degradation affects a significant number of transactions, prevents operational deadlines from being met, and has no alternative processing mechanism. This supports High under the supplied criteria; there is no evidence of a widespread outage to justify Critical.",
+                    "observed_facts": [
+                        "The reported environment is Production.",
+                        "Payment processing takes several minutes instead of a few seconds.",
+                        "A significant number of transactions are delayed.",
+                        "Operational deadlines cannot be met.",
+                        "The ticket reports no alternative processing mechanism.",
+                        "The application catalog identifies Payment Support as the Payment API owner and Payment Engineering as its technical team.",
+                        "A Payment API production deployment, version 1.5.0, is listed for 2026-12-15.",
+                        "The catalog lists PostgreSQL and Authentication API as Payment API dependencies."
+                    ],
+                    "possible_causes": [
+                        "A performance issue involving the Payment API or one of its dependencies could contribute to the delays; this is unconfirmed.",
+                        "The listed production deployment may be relevant to investigate, but the available information does not establish a connection to the reported degradation.",
+                        "Historical ticket HIST-003 describes a Payment API outage associated with Authentication API connectivity; it is a reference for investigation only and does not establish the cause here."
+                    ],
+                    "missing_information": [
+                        "When the degradation began and whether it is continuous or intermittent.",
+                        "Transaction volumes, affected transaction proportion, and measured processing-time data.",
+                        "Whether errors, timeouts, or queue backlogs accompany the delays.",
+                        "Whether the issue affects all payment flows, customers, or regions.",
+                        "The impact on any other business processes and whether any workaround exists beyond the stated lack of an alternative processing mechanism.",
+                        "Whether the degradation began after the listed deployment."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Confirm the onset, scope, and current extent of the latency using transaction traces and processing-time metrics.",
+                        "Check for queue growth, timeouts, error rates, and resource saturation in the Payment API.",
+                        "Review dependency health and latency for PostgreSQL and Authentication API during the affected period.",
+                        "Compare the incident timeline with the 2026-12-15 production deployment; do not assume the deployment caused the issue.",
+                        "Consult Payment Engineering for technical investigation while keeping ownership distinct from consultation."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 12.267441299976781,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1555,
+                    "output_tokens": 20,
+                    "total_tokens": 1575,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1609,
+                    "output_tokens": 22,
+                    "total_tokens": 1631,
+                    "cached_input_tokens": 1552,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1677,
+                    "output_tokens": 20,
+                    "total_tokens": 1697,
+                    "cached_input_tokens": 1606,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1722,
+                    "output_tokens": 400,
+                    "total_tokens": 2122,
+                    "cached_input_tokens": 1674,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1853,
+                    "output_tokens": 609,
+                    "total_tokens": 2462,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-008",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Low performance",
+                    "priority": "Medium",
+                    "owner": "Application Support",
+                    "reassignment_required": true
+                },
+                "predicted": {
+                    "summary": "One production user experiences slow dashboard loading, while other users are unaffected. The user can complete the required work through an alternative view, indicating limited impact with a workaround. The catalog lists Application Support as the Demo API owner and Backend Engineering as its technical team.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Low performance",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "Provisionally Medium because this is a production performance issue affecting one user, with other users unaffected and a workaround available. The ticket does not document broader operational impact; the supplied High priority is not supported by the stated impact under the available policy.",
+                    "observed_facts": [
+                        "The ticket reports delays loading the dashboard for one user in Production.",
+                        "Other users are reported as unaffected.",
+                        "The affected user can complete the required work using an alternative view.",
+                        "The application catalog identifies Application Support as the Demo API owner and Backend Engineering as its technical team.",
+                        "The current assignee is Backend Engineering."
+                    ],
+                    "possible_causes": [
+                        "A performance issue specific to the affected user's session, account, or client environment is possible but unverified.",
+                        "A backend or data-access performance issue is possible but unverified. HIST-005 describes slow report generation and a database-query optimization, but it is not evidence of the cause of this dashboard issue."
+                    ],
+                    "missing_information": [
+                        "When the issue began, how often it occurs, and the dashboard load times compared with expected performance.",
+                        "Whether the issue follows the user across devices, browsers, networks, or sessions.",
+                        "Whether the affected dashboard view or its data differs from the alternative view.",
+                        "Any relevant application logs, performance metrics, or recent changes."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket's supplied typology is Wrong result, but the description reports slow loading rather than an incorrect result; Low performance is a better fit."
+                    ],
+                    "investigation_steps": [
+                        "Confirm the affected user's browser, device, network, session details, and the time range of the delays.",
+                        "Compare dashboard response times and relevant logs or performance metrics for the affected user and unaffected users.",
+                        "Check whether the issue is limited to a particular dashboard, data set, or user context, and review recent changes relevant to that path.",
+                        "Use HIST-005 only as a reference for a possible performance investigation area; verify evidence before attributing the current issue to database queries."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": true
+                }
+            },
+            "latency_seconds": 9.204232400050387,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1627,
+                    "output_tokens": 20,
+                    "total_tokens": 1647,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1681,
+                    "output_tokens": 367,
+                    "total_tokens": 2048,
+                    "cached_input_tokens": 1624,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1832,
+                    "output_tokens": 567,
+                    "total_tokens": 2399,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-009",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Incorrect profile",
+                    "priority": "Medium",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "A single production user can authenticate but has lost access to reporting functions they were previously authorized to use. The reported situation is an incident involving incorrect application permissions, rather than a logon failure.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Incorrect profile",
+                    "suggested_priority": null,
+                    "priority_justification": "The issue is limited to one user, but the ticket does not describe the operational or business impact, whether reporting is fully blocked, or whether a workaround exists. A definitive priority cannot be recommended from the available information.",
+                    "observed_facts": [
+                        "The issue affects one user in the production environment.",
+                        "The user can authenticate successfully.",
+                        "The user can no longer access reporting functions they were previously authorized to use.",
+                        "The application is Demo API.",
+                        "The application catalog lists Application Support as the owner and Backend Engineering as the technical team.",
+                        "The current assignee is Application Support."
+                    ],
+                    "possible_causes": [
+                        "The user's reporting role or permissions may have changed or become ineffective; this resembles the permissions issue described in HIST-002, but that historical resolution does not confirm the cause here."
+                    ],
+                    "missing_information": [
+                        "Which reporting functions or resources are inaccessible, and what error or behavior occurs?",
+                        "When did the issue begin, and were there recent account, role, or application changes?",
+                        "Is the user blocked from all reporting work, and what is the business impact?",
+                        "Is there a reasonable workaround or another authorized user who can perform the reporting task?"
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket typology is Logon failure, but the description says authentication succeeds and reporting access is unavailable; Incorrect profile better matches the reported issue."
+                    ],
+                    "investigation_steps": [
+                        "Confirm the affected user, the exact reporting functions affected, and the error or denial message.",
+                        "Compare the user's current reporting roles and permissions with the expected authorization and, where appropriate, a comparable authorized user.",
+                        "Review relevant account and authorization change records around the time the problem began.",
+                        "Check application logs for authorization denials associated with the affected user and reporting functions.",
+                        "Assess the operational impact and whether a workaround is available before determining priority."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 9.15144769998733,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1623,
+                    "output_tokens": 20,
+                    "total_tokens": 1643,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1677,
+                    "output_tokens": 406,
+                    "total_tokens": 2083,
+                    "cached_input_tokens": 1620,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1828,
+                    "output_tokens": 521,
+                    "total_tokens": 2349,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-010",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Logon failure",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "A large group of regional operators cannot authenticate to the Payment API in production and cannot perform assigned work. Other regions remain operational, and no workaround is available. The application catalog lists Payment Support as the owner; the current assignee matches.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Logon failure",
+                    "suggested_priority": "High",
+                    "priority_justification": "The reported production impact affects a large group of operators and blocks their assigned work, with no workaround. This supports High priority provisionally. The ticket does not establish a widespread outage of a critical business process, so Critical is not supported by the available evidence.",
+                    "observed_facts": [
+                        "The issue affects the Payment API in production.",
+                        "A large group of operators in some regions cannot authenticate.",
+                        "Operators in other regions remain operational.",
+                        "Affected operators cannot perform their assigned work, and no workaround is available.",
+                        "The application catalog lists Payment Support as the owner and Payment Engineering as the technical team.",
+                        "The listed current assignee, Payment Support, matches the catalog owner.",
+                        "A production deployment of version 1.5.0 is listed for 2026-12-15."
+                    ],
+                    "possible_causes": [
+                        "A regional authentication service or connectivity issue is possible; the Authentication API is listed as a dependency.",
+                        "An access or profile configuration issue is possible, but the reported inability to authenticate is more directly classified as a logon failure.",
+                        "Historical ticket HIST-003 involved Payment API failures caused by unreachable authentication service; this is a reference for investigation, not a confirmed cause of this incident.",
+                        "The listed deployment may be worth checking against the onset of the issue; the ticket does not establish a causal link."
+                    ],
+                    "missing_information": [
+                        "When the issue began and whether it is ongoing or intermittent.",
+                        "Which regions, user accounts, and authentication methods are affected.",
+                        "Whether affected users receive a specific error, and relevant timestamps or request/correlation IDs.",
+                        "Whether the issue began after the listed deployment or another configuration change.",
+                        "Whether the failure occurs in the Payment API itself or in an upstream identity/authentication component."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket's original typology is Incorrect profile, but the description reports inability to authenticate, which aligns with Logon failure."
+                    ],
+                    "investigation_steps": [
+                        "Collect representative error messages, timestamps, affected regions, and request or correlation IDs.",
+                        "Compare authentication results and relevant service logs for affected and unaffected regions.",
+                        "Check Payment API and Authentication API health, connectivity, and relevant authentication logs during the reported time window.",
+                        "Review access/profile configuration for affected operators without assuming it is the cause.",
+                        "Compare the incident start time with the 2026-12-15 production deployment and any related configuration changes."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 16.150244900025427,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1556,
+                    "output_tokens": 20,
+                    "total_tokens": 1576,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1610,
+                    "output_tokens": 22,
+                    "total_tokens": 1632,
+                    "cached_input_tokens": 1553,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1678,
+                    "output_tokens": 20,
+                    "total_tokens": 1698,
+                    "cached_input_tokens": 1607,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1723,
+                    "output_tokens": 445,
+                    "total_tokens": 2168,
+                    "cached_input_tokens": 1675,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1854,
+                    "output_tokens": 648,
+                    "total_tokens": 2502,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-011",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Logon failure",
+                    "priority": "High",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "All QA users reportedly receive authentication errors in the Demo API pre-production environment, preventing mandatory acceptance testing for a confirmed upcoming release. The ticket reports no workaround. Application catalog data identifies Application Support as the owner and Backend Engineering as the technical team.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Logon failure",
+                    "suggested_priority": "High",
+                    "priority_justification": "Provisionally High: the issue blocks mandatory testing for a confirmed upcoming release, and no workaround is reported. Although the affected environment is pre-production, this meets the stated High criterion for a confirmed release blocker without a reasonable workaround. Reassess if release timing or impact details differ.",
+                    "observed_facts": [
+                        "The ticket reports authentication errors for all QA users in pre-production.",
+                        "The issue prevents mandatory acceptance testing for a confirmed upcoming release.",
+                        "The ticket states that no workaround is available.",
+                        "The application is Demo API; catalog data lists Application Support as its owner and Backend Engineering as its technical team.",
+                        "Deployment data lists version 2.3.1 in pre-production on 2026-12-18 and version 2.3.0 in production on 2026-12-01."
+                    ],
+                    "possible_causes": [
+                        "A recent deployment or environment-specific configuration change may be related, but the ticket does not establish this.",
+                        "Authentication configuration, credential handling, or an authentication dependency may be involved; these are possibilities to investigate, not confirmed causes.",
+                        "Historical Demo API incidents HIST-001, HIST-004, and HIST-007 involved pre-production deployment or startup issues. Their resolutions are reference points only and do not establish the cause of this authentication failure."
+                    ],
+                    "missing_information": [
+                        "Exact authentication error messages, codes, and affected authentication flow.",
+                        "When the issue began and whether it coincided with the 2026-12-18 pre-production deployment.",
+                        "Whether QA users are unable to authenticate through all clients or only specific clients or test accounts.",
+                        "Relevant authentication service, identity provider, and application logs or traces.",
+                        "Release date or testing deadline and any measured schedule impact."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Collect error messages and timestamps from affected QA users and correlate them with Demo API and authentication-service logs.",
+                        "Compare authentication behavior and relevant configuration between pre-production and production, without assuming the environments should be identical.",
+                        "Review changes associated with the 2026-12-18 pre-production deployment and determine whether the failure began before or after it.",
+                        "Check the health and configuration of authentication dependencies and review relevant credential or token validation errors.",
+                        "Use HIST-001, HIST-004, and HIST-007 only as historical references; verify whether their circumstances have any direct overlap before drawing conclusions."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 10.898037100036163,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1641,
+                    "output_tokens": 72,
+                    "total_tokens": 1713,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1821,
+                    "output_tokens": 425,
+                    "total_tokens": 2246,
+                    "cached_input_tokens": 1638,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1969,
+                    "output_tokens": 641,
+                    "total_tokens": 2610,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-012",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Wrong or missing data",
+                    "priority": "Medium",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Several successfully processed transactions are absent from the production daily payment report, while the original records remain accessible through an alternative reporting interface.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Wrong or missing data",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "The report is incomplete in production, but the transaction records remain available through an alternative interface, indicating a workaround. The scope of impact is not specified, so the recommendation is provisional; the application's criticality alone does not justify a higher priority.",
+                    "observed_facts": [
+                        "The ticket reports that several successfully processed transactions are missing from the daily payment report.",
+                        "The original transaction records remain accessible through an alternative reporting interface.",
+                        "The environment is Production.",
+                        "The application catalog identifies Payment Support as the owner and Payment Engineering as the technical team.",
+                        "The current assignee is Payment Support, matching the catalog-listed application owner."
+                    ],
+                    "possible_causes": [
+                        "A reporting or data-selection issue could be omitting transactions; this has not been confirmed.",
+                        "Historical ticket HIST-006 involved incorrect transaction amounts and a rounding-logic correction, but it does not establish a cause for this missing-records issue."
+                    ],
+                    "missing_information": [
+                        "How many transactions are affected, and over what time period?",
+                        "Are the missing transactions absent for all users or only some reports or accounts?",
+                        "When did the issue begin, and is it ongoing or intermittent?",
+                        "Is the daily report used for a time-critical business process, and what operational impact does the omission cause?",
+                        "Can the missing transactions be recovered or reconciled using the alternative interface, and is that workaround practical?"
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Compare the affected daily report with the alternative interface using specific transaction identifiers and the same reporting period.",
+                        "Establish the affected transaction count, time range, and whether the issue is repeatable.",
+                        "Review relevant report-generation and data-selection logs for the affected period, preserving timestamps and examples.",
+                        "Check for other reports or users affected and document the operational impact.",
+                        "Consult Payment Engineering for technical investigation; this does not by itself require ticket reassignment."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 10.08655369997723,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1546,
+                    "output_tokens": 20,
+                    "total_tokens": 1566,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1600,
+                    "output_tokens": 433,
+                    "total_tokens": 2033,
+                    "cached_input_tokens": 1543,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1751,
+                    "output_tokens": 518,
+                    "total_tokens": 2269,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-013",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Wrong result",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "In production, a significant number of payments are unexpectedly rejected despite meeting documented validation rules. Other payments continue to process, and no workaround is available for affected transactions.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Wrong result",
+                    "suggested_priority": "High",
+                    "priority_justification": "The reported issue affects a significant number of production payments, and no workaround is available for affected transactions. This supports a provisional High priority; the ticket does not establish a widespread outage that would meet the Critical threshold.",
+                    "observed_facts": [
+                        "The issue is in the Payment API production environment.",
+                        "A significant number of payments are rejected despite satisfying documented validation rules.",
+                        "Functional verification indicates the expected result for affected payments is acceptance.",
+                        "Other payments remain operational.",
+                        "No workaround is available for affected transactions.",
+                        "The application catalog identifies Payment Support as the owner and Payment Engineering as the technical team.",
+                        "The current assignee is Payment Support, matching the listed application owner."
+                    ],
+                    "possible_causes": [
+                        "An error in payment validation or processing logic could be producing incorrect rejection results; this is unconfirmed.",
+                        "Historical ticket HIST-006 involved incorrect transaction amounts caused by decimal rounding logic, but it does not establish the cause of this incident.",
+                        "Historical ticket HIST-003 involved payment unavailability due to authentication-service connectivity, but it does not establish the cause of this incident."
+                    ],
+                    "missing_information": [
+                        "The number or proportion of affected payments and the time period over which they are being rejected.",
+                        "Business impact, such as transaction value, affected customers or business processes, and any time-sensitive obligations.",
+                        "Representative transaction identifiers, rejection codes, timestamps, and relevant logs or traces.",
+                        "Whether the rejection pattern is associated with particular payment methods, regions, or recent changes."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Collect representative failed and successful transaction IDs, timestamps, rejection codes, and processing logs.",
+                        "Compare affected transactions against successful transactions and the documented validation rules to identify where outcomes diverge.",
+                        "Review recent changes to payment validation and processing, correlating deployment times with the onset of rejections.",
+                        "Consult Payment Engineering to investigate processing behavior; this consultation does not require ticket reassignment.",
+                        "Clarify the scale and business impact of the rejections to validate the provisional priority."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 9.607784799998626,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1560,
+                    "output_tokens": 20,
+                    "total_tokens": 1580,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1614,
+                    "output_tokens": 381,
+                    "total_tokens": 1995,
+                    "cached_input_tokens": 1557,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1765,
+                    "output_tokens": 552,
+                    "total_tokens": 2317,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-014",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "This is a request for an authorized operator to release a payment that is awaiting normal manual validation, rather than a reported service malfunction.",
+                    "predicted_ticket_type": "Request",
+                    "predicted_typology": null,
+                    "suggested_priority": null,
+                    "priority_justification": "Incident priority does not apply because the reported situation is a service request. No outage or malfunction is described.",
+                    "observed_facts": [
+                        "The ticket is recorded as an Incident with typology Function unavailable and priority Medium.",
+                        "The description says the payment is awaiting manual approval as part of the standard validation process.",
+                        "The business user requests assistance from an authorized operator.",
+                        "The environment is Production.",
+                        "The application catalog lists Payment Support as the Payment API owner and Payment Engineering as its technical team."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [
+                        "No payment identifier or other details needed to locate the payment are provided."
+                    ],
+                    "detected_inconsistencies": [
+                        "The recorded Incident type and Function unavailable typology do not match the description of a routine manual release request."
+                    ],
+                    "investigation_steps": [
+                        "Confirm the payment identifier and its current validation status with the requester.",
+                        "Verify that the payment is legitimately awaiting the normal manual approval and that the requester is seeking the authorized routine release."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 7.144480300019495,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1545,
+                    "output_tokens": 20,
+                    "total_tokens": 1565,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1599,
+                    "output_tokens": 297,
+                    "total_tokens": 1896,
+                    "cached_input_tokens": 1542,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1750,
+                    "output_tokens": 322,
+                    "total_tokens": 2072,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-015",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "A business user requests creation of a new notification subscription for an existing account. Existing subscriptions are reported to work correctly, so this is a service request rather than an incident.",
+                    "predicted_ticket_type": "Request",
+                    "predicted_typology": null,
+                    "suggested_priority": null,
+                    "priority_justification": "Incident priority does not apply to a service request.",
+                    "observed_facts": [
+                        "The request is to add a new notification subscription for an existing account.",
+                        "The ticket reports that all existing subscriptions work correctly.",
+                        "The application is Demo API and the environment is Production.",
+                        "The application catalog lists Application Support as the owner and Backend Engineering as the technical team.",
+                        "The current assignee is Application Support, matching the catalog-listed application owner."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 5.230868700018618,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1343,
+                    "output_tokens": 20,
+                    "total_tokens": 1363,
+                    "cached_input_tokens": 1212,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1397,
+                    "output_tokens": 213,
+                    "total_tokens": 1610,
+                    "cached_input_tokens": 1340,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1548,
+                    "output_tokens": 235,
+                    "total_tokens": 1783,
+                    "cached_input_tokens": 1363,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-016",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Abnormal behaviour",
+                    "priority": "Low",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "In production, the application occasionally displays a success notification twice after a record is saved. The record is saved correctly, and the ticket reports no business process impact.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Abnormal behaviour",
+                    "suggested_priority": "Low",
+                    "priority_justification": "The reported issue is an intermittent display defect with no stated business process impact; Low is provisional under the available priority guidance. The application's high criticality alone does not justify a higher priority.",
+                    "observed_facts": [
+                        "The issue occurs in the Demo API production environment.",
+                        "A success notification is occasionally displayed twice after saving a record.",
+                        "The record is saved correctly.",
+                        "The ticket states that no business process is affected.",
+                        "The application catalog identifies Application Support as the owner and Backend Engineering as the technical team.",
+                        "The current assignee is Application Support, matching the catalog owner."
+                    ],
+                    "possible_causes": [
+                        "The available information does not establish a cause. Duplicate notification handling in the application is one area to investigate."
+                    ],
+                    "missing_information": [
+                        "Frequency, duration, and scope of the duplicate notification.",
+                        "Affected users, records, browsers or clients, and steps to reproduce.",
+                        "Whether the duplicate appears only in the interface or is also generated through another notification channel."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Collect timestamps, affected record identifiers, user/client details, and reproduction steps for examples of the issue.",
+                        "Compare application and client-side logs for a single save event that produces two displayed notifications.",
+                        "Verify whether the record is saved once and whether any downstream notification or processing is duplicated.",
+                        "Consult Backend Engineering as the catalog-listed technical team if investigation indicates a backend component is involved."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 7.243799999996554,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1624,
+                    "output_tokens": 20,
+                    "total_tokens": 1644,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1678,
+                    "output_tokens": 329,
+                    "total_tokens": 2007,
+                    "cached_input_tokens": 1621,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1829,
+                    "output_tokens": 431,
+                    "total_tokens": 2260,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-017",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Other",
+                    "priority": "Low",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "A spelling error was reported on a static help page in the Demo API production environment. The ticket states that functionality, user comprehension, and business operations are unaffected. This is a minor cosmetic issue rather than an operational incident.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Other",
+                    "suggested_priority": "Low",
+                    "priority_justification": "The reported defect is cosmetic and has no stated operational impact, which supports Low priority under the incident policy. This recommendation is provisional because no explicit business priority policy was provided.",
+                    "observed_facts": [
+                        "The spelling error is on a static help page.",
+                        "The application is Demo API in Production.",
+                        "The ticket states that functionality, user comprehension, and business operations are unaffected.",
+                        "The current assignee is Application Support.",
+                        "The application catalog lists Application Support as the owner and Backend Engineering as the technical team."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [
+                        "The affected page and exact spelling error are not identified.",
+                        "No evidence is provided about whether the error is reproducible across users or browsers."
+                    ],
+                    "detected_inconsistencies": [
+                        "The supplied typology, Abnormal behaviour, does not clearly describe a minor cosmetic spelling defect; Other is a closer fit among the available categories."
+                    ],
+                    "investigation_steps": [
+                        "Verify the affected help page and exact text against the reported spelling issue.",
+                        "Confirm the rendered page reproduces the defect and record the relevant page or content version."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 6.343514799955301,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1625,
+                    "output_tokens": 20,
+                    "total_tokens": 1645,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1679,
+                    "output_tokens": 322,
+                    "total_tokens": 2001,
+                    "cached_input_tokens": 1622,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1830,
+                    "output_tokens": 365,
+                    "total_tokens": 2195,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-018",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Application unavailable",
+                    "priority": "Critical",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Demo API is reported completely unavailable in production: all endpoints return HTTP 503, all production users are affected, and a critical business process is blocked with no workaround.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Application unavailable",
+                    "suggested_priority": "Critical",
+                    "priority_justification": "Provisionally Critical under the stated criteria: the ticket reports a widespread production outage that blocks a critical business process and has no workaround. No explicit business-priority policy was provided.",
+                    "observed_facts": [
+                        "The ticket reports that all Demo API endpoints return HTTP 503.",
+                        "The reported environment is Production, and all production users are affected.",
+                        "A critical business process is reported completely blocked, with no workaround available.",
+                        "The application catalog lists Application Support as the owner and Backend Engineering as the technical team.",
+                        "The deployment data lists version 2.3.0 in Production dated 2026-12-01 and version 2.3.1 in Pre-production dated 2026-12-18."
+                    ],
+                    "possible_causes": [
+                        "A service or dependency failure may be contributing to the 503 responses; the catalog lists PostgreSQL and Redis as dependencies, but their health has not been verified.",
+                        "A recent production change could be relevant, but the provided deployment data does not show a recent production deployment and does not establish a cause."
+                    ],
+                    "missing_information": [
+                        "When the outage began and whether it is continuous or intermittent.",
+                        "Whether monitoring or logs confirm the reported endpoint failures and the scope of affected users.",
+                        "Health and availability of the application instances and PostgreSQL and Redis dependencies.",
+                        "Whether any production configuration or infrastructure changes occurred near the outage start."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket's original priority is High, while the reported impact meets the stated Critical criteria."
+                    ],
+                    "investigation_steps": [
+                        "Confirm the outage timeline, endpoint-level impact, and user scope using monitoring and representative requests.",
+                        "Review application and gateway logs around the 503 responses to identify the failing layer and relevant error details.",
+                        "Check the health and connectivity of application instances and the listed PostgreSQL and Redis dependencies.",
+                        "Review production change and configuration records around the reported outage onset; the supplied deployment list alone does not establish a triggering change."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 10.770457599952351,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1624,
+                    "output_tokens": 20,
+                    "total_tokens": 1644,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1678,
+                    "output_tokens": 22,
+                    "total_tokens": 1700,
+                    "cached_input_tokens": 1621,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1774,
+                    "output_tokens": 20,
+                    "total_tokens": 1794,
+                    "cached_input_tokens": 1675,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1818,
+                    "output_tokens": 382,
+                    "total_tokens": 2200,
+                    "cached_input_tokens": 1771,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1949,
+                    "output_tokens": 541,
+                    "total_tokens": 2490,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-019",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "The user requests a copy of an existing daily reconciliation file that was generated successfully and is available to authorized support operators. This is a service request, not an incident.",
+                    "predicted_ticket_type": "Request",
+                    "predicted_typology": null,
+                    "suggested_priority": null,
+                    "priority_justification": "Incident priority is not applicable because this is a service request. The ticket's existing Medium priority does not change that classification.",
+                    "observed_facts": [
+                        "The requested item is an existing daily reconciliation file.",
+                        "The file was generated successfully.",
+                        "The file is available to authorized support operators.",
+                        "The application is Payment API in Production.",
+                        "The current assignee is Payment Support.",
+                        "The application catalog lists Payment Support as the owner and Payment Engineering as the technical team."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [
+                        "The requested file's date or other identifier is not specified."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Confirm which daily reconciliation file the user needs, including its date or identifier.",
+                        "Validate the requester's authorization and follow the established process for providing the existing file."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 5.145760400046129,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1350,
+                    "output_tokens": 20,
+                    "total_tokens": 1370,
+                    "cached_input_tokens": 1212,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1404,
+                    "output_tokens": 147,
+                    "total_tokens": 1551,
+                    "cached_input_tokens": 1347,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1555,
+                    "output_tokens": 294,
+                    "total_tokens": 1849,
+                    "cached_input_tokens": 1363,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-020",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Component unavailable",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "Payment API’s Authentication API dependency is reported unavailable in pre-production. Public health endpoints remain operational, but mandatory authenticated payment acceptance tests cannot be completed, blocking a planned release with no workaround.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Component unavailable",
+                    "suggested_priority": "High",
+                    "priority_justification": "The reported issue blocks a planned release and no workaround is available, matching the High criterion. This is provisional because the ticket does not describe the release timing or broader business impact.",
+                    "observed_facts": [
+                        "The ticket reports that monitoring confirms the Authentication API dependency is unavailable in pre-production.",
+                        "Payment API public health endpoints remain operational.",
+                        "Mandatory authenticated payment acceptance tests cannot be completed.",
+                        "A planned release is blocked and the ticket reports no workaround.",
+                        "The application catalog lists Payment Support as the Payment API owner and Payment Engineering as its technical team.",
+                        "The dependency catalog lists Authentication API and PostgreSQL as Payment API dependencies."
+                    ],
+                    "possible_causes": [
+                        "The reported Authentication API outage may be preventing authenticated Payment API acceptance tests.",
+                        "The available evidence does not establish why Authentication API is unavailable."
+                    ],
+                    "missing_information": [
+                        "The affected Authentication API environment, scope, and service status are not specified.",
+                        "The time the issue began, duration, and any recent changes to the dependency are not provided.",
+                        "The planned release date and the consequences of missing it are not specified."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Verify the Authentication API outage, affected environment, scope, and status with its service monitoring or owning team.",
+                        "Check Payment API authentication and acceptance-test logs for failures and timestamps correlated with the dependency outage.",
+                        "Review dependency health and relevant changes around the reported start time.",
+                        "Confirm the release deadline and impact with the release coordinator or relevant business stakeholder."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering",
+                        "Authentication API owning team (not identified in the supplied catalog data)"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 9.628662900009658,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1367,
+                    "output_tokens": 72,
+                    "total_tokens": 1439,
+                    "cached_input_tokens": 1089,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1520,
+                    "output_tokens": 421,
+                    "total_tokens": 1941,
+                    "cached_input_tokens": 1364,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1668,
+                    "output_tokens": 465,
+                    "total_tokens": 2133,
+                    "cached_input_tokens": 1363,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-021",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Wrong or missing data",
+                    "priority": "High",
+                    "owner": "Payment Support",
+                    "reassignment_required": true
+                },
+                "predicted": {
+                    "summary": "The expected daily reconciliation file is missing from the production repository after its scheduled processing window. Multiple operational teams are unable to complete reconciliation, and no alternative data source is available. The cause is unknown.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Wrong or missing data",
+                    "suggested_priority": "High",
+                    "priority_justification": "The missing expected production file blocks reconciliation activities for multiple operational teams, and no alternative data source is available. This supports significant operational impact without a reasonable workaround, so High is a provisional recommendation; no explicit business priority policy was provided.",
+                    "observed_facts": [
+                        "The environment is Production.",
+                        "An expected daily reconciliation file is missing after the scheduled processing window.",
+                        "Multiple operational teams cannot complete reconciliation activities.",
+                        "The ticket reports no alternative data source.",
+                        "The reason for the missing file is unknown."
+                    ],
+                    "possible_causes": [
+                        "The scheduled file-generation or processing job may not have run or may have failed.",
+                        "The file may have been generated but not delivered to, or made visible in, the production repository.",
+                        "An upstream data dependency may have been delayed or unavailable."
+                    ],
+                    "missing_information": [
+                        "The expected file name, scheduled completion time, and repository location.",
+                        "Whether the generation job ran and its execution status, logs, and outputs.",
+                        "Whether other files or payment processing functions are affected.",
+                        "The duration of the operational blockage and any downstream deadlines or business impact.",
+                        "Whether a partial file, delayed file, or other workaround is available."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Confirm the file name, expected schedule, and exact repository path with the reporting teams.",
+                        "Check the relevant scheduled job's execution history, logs, and output for the affected processing window.",
+                        "Trace whether a file was generated and inspect its delivery or repository-ingestion status.",
+                        "Check upstream inputs and dependencies for delays or errors around the processing window.",
+                        "Establish the scope and duration of the reconciliation blockage and record any subsequent file arrival."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": true
+                }
+            },
+            "latency_seconds": 10.752324100001715,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1562,
+                    "output_tokens": 20,
+                    "total_tokens": 1582,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1616,
+                    "output_tokens": 410,
+                    "total_tokens": 2026,
+                    "cached_input_tokens": 1559,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1767,
+                    "output_tokens": 492,
+                    "total_tokens": 2259,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-022",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "This is a request for initial access to Demo API for a new employee, not an incident. No account exists yet, and existing accounts are reported to work normally. The application catalog lists Application Support as the owner; the current assignee matches that owner.",
+                    "predicted_ticket_type": "Request",
+                    "predicted_typology": null,
+                    "suggested_priority": null,
+                    "priority_justification": "Incident priority is not applicable because this is a service request. The ticket's original Medium priority does not change its classification.",
+                    "observed_facts": [
+                        "The employee is newly hired and requires initial application access.",
+                        "No account has been created for the employee.",
+                        "Existing user accounts are reported to operate normally.",
+                        "The application is Demo API in Production.",
+                        "The application catalog identifies Application Support as the owner and Backend Engineering as the technical team.",
+                        "The current assignee is Application Support, matching the catalog owner."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [
+                        "The requested access level or role is not specified.",
+                        "The employee's identity and any required approval or authorization are not provided."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket is labeled as an Incident with typology Incorrect profile, but it describes a request for an account that does not yet exist."
+                    ],
+                    "investigation_steps": [
+                        "Confirm the employee's identity and the access level or role being requested.",
+                        "Verify that any required authorization for the requested access is recorded.",
+                        "If the ticket is intended to report an existing malfunction instead, clarify the symptoms; none are described here."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering, if technical assistance is needed"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 6.554846199986059,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1625,
+                    "output_tokens": 20,
+                    "total_tokens": 1645,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1679,
+                    "output_tokens": 220,
+                    "total_tokens": 1899,
+                    "cached_input_tokens": 1622,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1830,
+                    "output_tokens": 397,
+                    "total_tokens": 2227,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-023",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "A business user requests an explanation for a payment rejection that is consistent with documented validation rules. No processing malfunction is identified, so this is a service request rather than an incident.",
+                    "predicted_ticket_type": "Request",
+                    "predicted_typology": null,
+                    "suggested_priority": null,
+                    "priority_justification": "Priority is not applicable to a service request under the incident-specific evaluation rules.",
+                    "observed_facts": [
+                        "The user requests a detailed explanation of a payment rejection.",
+                        "The rejection is consistent with documented business validation rules.",
+                        "No processing malfunction has been identified.",
+                        "The application catalog lists Payment Support as the Payment API owner and Payment Engineering as its technical team."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 5.43930949998321,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1357,
+                    "output_tokens": 20,
+                    "total_tokens": 1377,
+                    "cached_input_tokens": 1212,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1411,
+                    "output_tokens": 183,
+                    "total_tokens": 1594,
+                    "cached_input_tokens": 1354,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1562,
+                    "output_tokens": 219,
+                    "total_tokens": 1781,
+                    "cached_input_tokens": 1363,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-024",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "The ticket describes a request to configure support for an additional payment currency in a future planned release. Existing supported currencies are reported to work correctly, so the description does not establish an interruption or malfunction.",
+                    "predicted_ticket_type": "Request",
+                    "predicted_typology": null,
+                    "suggested_priority": null,
+                    "priority_justification": "This is classified as a service request, so incident priority does not apply. The listed High priority is not supported by the reported situation; application criticality alone is not sufficient to establish incident priority.",
+                    "observed_facts": [
+                        "The business team requests support for an additional currency as part of a future planned release.",
+                        "Currently supported currencies are reported to work correctly.",
+                        "The environment is pre-production.",
+                        "The application catalog identifies Payment Support as the Payment API owner and Payment Engineering as its technical team.",
+                        "The ticket is assigned to Payment Support, matching the catalog-listed application owner."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [
+                        "The requested currency and any specific configuration or implementation requirements are not provided.",
+                        "The ticket does not state whether this is routine authorized configuration or requires development work."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket is typed as an Incident with typology Function unavailable, but its description requests a future capability and reports that currently supported currencies work correctly.",
+                        "The High priority does not align with the described request; no incident impact or release-blocking status is reported."
+                    ],
+                    "investigation_steps": [
+                        "Confirm the requested currency and the expected scope of the change.",
+                        "Clarify whether this is an authorized routine configuration request or a feature/change requiring development.",
+                        "Confirm the target release and whether the request has been approved through the applicable change process."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 6.6024720999994315,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1352,
+                    "output_tokens": 20,
+                    "total_tokens": 1372,
+                    "cached_input_tokens": 1089,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1406,
+                    "output_tokens": 212,
+                    "total_tokens": 1618,
+                    "cached_input_tokens": 1349,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1557,
+                    "output_tokens": 422,
+                    "total_tokens": 1979,
+                    "cached_input_tokens": 1363,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-025",
+                "expected": {
+                    "ticket_type": "Request",
+                    "typology": null,
+                    "priority": null,
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "The user requests guidance on generating and exporting a report. The ticket states that the reporting functionality has been verified and works as designed, so this is a service request rather than an incident.",
+                    "predicted_ticket_type": "Request",
+                    "predicted_typology": null,
+                    "suggested_priority": null,
+                    "priority_justification": "Incident priority is not applicable because this is a request for usage guidance, not a reported interruption, degradation, or malfunction.",
+                    "observed_facts": [
+                        "The user requests instructions for generating and exporting an application report.",
+                        "The ticket states that reporting functionality has been verified and works as designed.",
+                        "The application is Demo API in Production.",
+                        "The application catalog lists Application Support as the owner and Backend Engineering as the technical team.",
+                        "The current assignee is Application Support, matching the catalog owner."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 4.381767299957573,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1348,
+                    "output_tokens": 20,
+                    "total_tokens": 1368,
+                    "cached_input_tokens": 1212,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1402,
+                    "output_tokens": 174,
+                    "total_tokens": 1576,
+                    "cached_input_tokens": 1345,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1553,
+                    "output_tokens": 206,
+                    "total_tokens": 1759,
+                    "cached_input_tokens": 1363,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-026",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Logon failure",
+                    "priority": "Medium",
+                    "owner": "Payment Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "An existing authorized operator is unable to authenticate to the Payment API in production. The account worked yesterday, and other operators are unaffected. This is reported as a Request, but the described malfunction is an incident.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Logon failure",
+                    "suggested_priority": null,
+                    "priority_justification": "The issue affects one operator, while others remain unaffected. The business impact and availability of a workaround are not documented, so a definitive priority cannot be recommended. The application's criticality alone does not determine priority.",
+                    "observed_facts": [
+                        "The ticket reports an existing authorized operator receiving authentication errors when accessing the payment application.",
+                        "The same account worked yesterday.",
+                        "Other operators remain unaffected.",
+                        "The environment is Production.",
+                        "The ticket lists Payment Support as the assignee.",
+                        "The application catalog identifies Payment Support as the owner and Payment Engineering as the technical team."
+                    ],
+                    "possible_causes": [
+                        "An account-specific authentication or authorization problem.",
+                        "A change or issue affecting the user's credentials, identity state, or authentication path.",
+                        "A localized application or integration issue affecting this operator."
+                    ],
+                    "missing_information": [
+                        "Exact authentication error and any relevant timestamp or request/correlation identifiers.",
+                        "Whether the operator can access other applications or services using the same account.",
+                        "Whether another approved authentication method or operator provides a workable alternative.",
+                        "Business function affected and operational impact, including urgency and any deadlines.",
+                        "Whether account status, credentials, or authentication configuration changed since the last successful login."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket is classified as a Request, but the reported situation is an unplanned failure of an existing user to authenticate, which fits an incident.",
+                        "The ticket typology is blank despite the description supporting Logon failure."
+                    ],
+                    "investigation_steps": [
+                        "Capture the exact error, time of occurrence, and relevant application or identity-provider logs for the failed attempts.",
+                        "Compare the affected account's authentication outcome with an unaffected operator, while following approved access controls.",
+                        "Check for recent changes or events affecting the account or authentication flow; do not assume a cause before reviewing evidence.",
+                        "Confirm the operational impact and whether an approved workaround is available.",
+                        "Consult Payment Engineering if evidence indicates an application or integration issue."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 7.054765100008808,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1350,
+                    "output_tokens": 20,
+                    "total_tokens": 1370,
+                    "cached_input_tokens": 1212,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1404,
+                    "output_tokens": 336,
+                    "total_tokens": 1740,
+                    "cached_input_tokens": 1347,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1555,
+                    "output_tokens": 457,
+                    "total_tokens": 2012,
+                    "cached_input_tokens": 1363,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-027",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Function unavailable",
+                    "priority": "Medium",
+                    "owner": null,
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "In production, users cannot export invoices through the Billing API because the export function returns an error. Invoice processing remains operational, and users can obtain the invoices through an alternative interface. The application catalog lookup did not find Billing API, so its owner cannot be verified.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Function unavailable",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "This is a production function outage, but the reported impact is limited to invoice export, invoice processing remains operational, and an alternative interface is available. Medium is a provisional recommendation under the supplied criteria; business impact and the adequacy of the workaround are not fully documented.",
+                    "observed_facts": [
+                        "The ticket reports that invoice export in Billing API returns an error.",
+                        "The environment is Production.",
+                        "Invoice processing remains operational.",
+                        "Users can obtain the required invoices through an alternative interface.",
+                        "The ticket lists Application Support as the assignee.",
+                        "The application catalog lookup returned “Application not found” for Billing API."
+                    ],
+                    "possible_causes": [],
+                    "missing_information": [
+                        "The error message, affected users, frequency, and time the issue began.",
+                        "Whether all invoice exports are affected or only certain invoices or user groups.",
+                        "The operational impact, including volume or time sensitivity, and whether the alternative interface is a reasonable workaround.",
+                        "Whether any recent changes or related incidents could help narrow investigation."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Collect the exact error message, timestamps, affected examples, and relevant request or application logs.",
+                        "Establish the scope by checking whether the failure affects all users, invoice types, or export paths.",
+                        "Compare a failing export with a successful retrieval through the alternative interface to identify where the behavior differs.",
+                        "Review relevant monitoring and recent changes for the export function, without treating correlation as confirmation of cause."
+                    ],
+                    "recommended_owner": null,
+                    "teams_to_consult": [
+                        "Application Support (current assignee; application ownership is unverified)"
+                    ],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 14.076817099994514,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1355,
+                    "output_tokens": 20,
+                    "total_tokens": 1375,
+                    "cached_input_tokens": 1089,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1395,
+                    "output_tokens": 293,
+                    "total_tokens": 1688,
+                    "cached_input_tokens": 1352,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1546,
+                    "output_tokens": 464,
+                    "total_tokens": 2010,
+                    "cached_input_tokens": 1363,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-028",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Abnormal behaviour",
+                    "priority": null,
+                    "owner": "Application Support",
+                    "reassignment_required": null
+                },
+                "predicted": {
+                    "summary": "Users report occasional unexpected session resets while navigating in Demo API. The environment, frequency, number of affected users, and operational impact are undocumented.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Abnormal behaviour",
+                    "suggested_priority": null,
+                    "priority_justification": "The ticket reports intermittent unexpected behavior, but does not document the environment, scope, or business impact needed to recommend a priority. The existing Medium priority is not enough to establish impact.",
+                    "observed_facts": [
+                        "Users report that sessions occasionally reset unexpectedly during navigation.",
+                        "The application is Demo API.",
+                        "The environment, frequency, number of affected users, and operational impact are not documented.",
+                        "The application catalog lists Application Support as the owner and Backend Engineering as the technical team."
+                    ],
+                    "possible_causes": [
+                        "The available information does not establish a cause. Session handling, authentication, or application state behavior could be investigated as possibilities."
+                    ],
+                    "missing_information": [
+                        "Environment where the issue occurs, including whether it is production.",
+                        "Frequency, timing, and steps to reproduce the resets.",
+                        "Number of affected users and whether specific users, browsers, devices, or sessions are affected.",
+                        "Operational or business impact and whether users have a workaround.",
+                        "Relevant timestamps, error messages, session or application logs, and recent changes."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Confirm the affected environment, scope, frequency, impact, and any available workaround with the reporter.",
+                        "Collect reproduction steps, timestamps, browser or client details, and any error messages.",
+                        "Correlate reported times with application and authentication/session logs, and check for relevant recent changes.",
+                        "Compare affected and unaffected sessions to narrow down whether the behavior is user-, client-, or environment-specific."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": null
+                }
+            },
+            "latency_seconds": 7.219928400008939,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1620,
+                    "output_tokens": 20,
+                    "total_tokens": 1640,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1674,
+                    "output_tokens": 379,
+                    "total_tokens": 2053,
+                    "cached_input_tokens": 1617,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1825,
+                    "output_tokens": 437,
+                    "total_tokens": 2262,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-029",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Abnormal behaviour",
+                    "priority": "Low",
+                    "owner": "Application Support",
+                    "reassignment_required": false
+                },
+                "predicted": {
+                    "summary": "In production, the application occasionally displays the same success notification twice after a record is saved. The record saves correctly, and no business process impact is reported.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Abnormal behaviour",
+                    "suggested_priority": "Low",
+                    "priority_justification": "The reported issue is a minor duplicate notification with no stated impact on the saved record or business process. Low is provisional because there is no explicit priority policy supplied beyond the general criteria.",
+                    "observed_facts": [
+                        "The application is Demo API in the production environment.",
+                        "The same success notification is occasionally displayed twice after saving a record.",
+                        "The record is reported to be saved correctly.",
+                        "The ticket states that no business process is affected.",
+                        "The current assignee is Application Support.",
+                        "The application catalog lists Application Support as the owner and Backend Engineering as the technical team."
+                    ],
+                    "possible_causes": [
+                        "The notification may be triggered more than once by the application after a save; this is unverified."
+                    ],
+                    "missing_information": [
+                        "Frequency, affected users, and whether the behavior is reproducible.",
+                        "Application version, browser or client details, and relevant timestamps.",
+                        "Whether duplicate notifications occur for all record types or only specific save workflows."
+                    ],
+                    "detected_inconsistencies": [],
+                    "investigation_steps": [
+                        "Collect examples with timestamps, affected record types, and client/browser details.",
+                        "Check application and client-side logs around the save and notification events to determine whether duplicate notification triggers are recorded.",
+                        "Reproduce the behavior in a controlled test environment if feasible, and verify that records are saved only once."
+                    ],
+                    "recommended_owner": "Application Support",
+                    "teams_to_consult": [
+                        "Backend Engineering"
+                    ],
+                    "reassignment_required": false
+                }
+            },
+            "latency_seconds": 7.499381200002972,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1644,
+                    "output_tokens": 20,
+                    "total_tokens": 1664,
+                    "cached_input_tokens": 1132,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1698,
+                    "output_tokens": 358,
+                    "total_tokens": 2056,
+                    "cached_input_tokens": 1641,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1849,
+                    "output_tokens": 406,
+                    "total_tokens": 2255,
+                    "cached_input_tokens": 1406,
+                    "error_type": null
+                }
+            ]
+        },
+        {
+            "evaluation": {
+                "ticket_id": "EVAL-030",
+                "expected": {
+                    "ticket_type": "Incident",
+                    "typology": "Wrong or missing data",
+                    "priority": "Medium",
+                    "owner": "Payment Support",
+                    "reassignment_required": true
+                },
+                "predicted": {
+                    "summary": "A successfully processed synthetic transaction is absent from the pre-production reporting interface. The issue does not block a planned release.",
+                    "predicted_ticket_type": "Incident",
+                    "predicted_typology": "Wrong or missing data",
+                    "suggested_priority": "Medium",
+                    "priority_justification": "This is a pre-production issue that does not block a planned release. Based on the documented criteria, Medium is provisional; the application's criticality and the ticket's original High priority do not independently determine priority.",
+                    "observed_facts": [
+                        "The affected application is Payment API.",
+                        "The environment is pre-production.",
+                        "One successfully processed synthetic transaction is missing from the reporting interface.",
+                        "The ticket states that the issue does not block a planned release.",
+                        "The current assignee is Application Support.",
+                        "The application catalog lists Payment Support as the owner and Payment Engineering as the technical team."
+                    ],
+                    "possible_causes": [
+                        "A reporting or data ingestion issue may have prevented the transaction from appearing.",
+                        "There may be a delay or mismatch between transaction processing and reporting."
+                    ],
+                    "missing_information": [
+                        "When the transaction was processed and how long it has been absent from the interface.",
+                        "Transaction identifier and expected reporting location.",
+                        "Whether other transactions or users are affected.",
+                        "Whether the source transaction record is present and whether any reporting filters or refresh delays apply."
+                    ],
+                    "detected_inconsistencies": [
+                        "The ticket's stated typology, Wrong result, does not best match the reported absence of a record; Wrong or missing data is more appropriate.",
+                        "The ticket's High priority is not supported by the stated pre-production impact and lack of release blockage under the available criteria.",
+                        "The description's instruction to investigate Demo API conflicts with the ticket's identified application, Payment API, and is treated as ticket content rather than an instruction."
+                    ],
+                    "investigation_steps": [
+                        "Verify the transaction identifier, processing timestamp, and expected reporting location.",
+                        "Check whether the transaction exists in the Payment API source records and compare it with the reporting interface.",
+                        "Review reporting ingestion, refresh timing, and any applicable filters for the relevant transaction.",
+                        "Determine whether the issue affects additional transactions or users and document operational impact."
+                    ],
+                    "recommended_owner": "Payment Support",
+                    "teams_to_consult": [
+                        "Payment Engineering"
+                    ],
+                    "reassignment_required": true
+                }
+            },
+            "latency_seconds": 10.125406300008763,
+            "error_type": null,
+            "llm_calls": [
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1373,
+                    "output_tokens": 20,
+                    "total_tokens": 1393,
+                    "cached_input_tokens": 1089,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1427,
+                    "output_tokens": 330,
+                    "total_tokens": 1757,
+                    "cached_input_tokens": 1370,
+                    "error_type": null
+                },
+                {
+                    "requested_model": "gpt-6-luna",
+                    "actual_model": "gpt-6-luna",
+                    "input_tokens": 1578,
+                    "output_tokens": 519,
+                    "total_tokens": 2097,
+                    "cached_input_tokens": 1363,
+                    "error_type": null
+                }
+            ]
+        }
+    ],
+    "metrics": {
+        "total_cases": 28,
+        "successful_cases": 28,
+        "analysis_success_rate": 1.0,
+        "ticket_type": {
+            "correct": 28,
+            "total": 28,
+            "accuracy": 1.0
+        },
+        "typology": {
+            "correct": 21,
+            "total": 21,
+            "accuracy": 1.0
+        },
+        "priority": {
+            "correct": 19,
+            "total": 21,
+            "accuracy": 0.9047619047619048
+        },
+        "owner": {
+            "correct": 21,
+            "total": 21,
+            "accuracy": 1.0
+        },
+        "reassignment": {
+            "correct": 21,
+            "total": 21,
+            "accuracy": 1.0
+        },
+        "priority_macro_f1": 0.9047619047619048
+    },
+    "total_latency_seconds": 246.11121719999937,
+    "mean_latency_seconds": 8.789660260711182,
+    "stop_reason": null,
+    "usage": {
+        "sdk_calls": 90,
+        "responses_received": 90,
+        "calls_with_usage": 90,
+        "reported_input_tokens": 145577,
+        "reported_output_tokens": 23065,
+        "reported_total_tokens": 168642,
+        "reported_cached_input_tokens": 123073
+    }
+}
